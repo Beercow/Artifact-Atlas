@@ -5,6 +5,11 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import check_kape as k
 
 class Monitor(unittest.TestCase):
+    def test_catalog(self):
+        db=k.read_catalog()
+        refs=k.impact(db,[])
+        self.assertIn('Prefetch',refs[db['kape']['Prefetch']])
+        self.assertIn('Prefetch',refs[db['modules']['PECmd']['path']])
     def test_delta(self):
         a={'old.tkape':'a','x.mkape':'b','gone.tkape':'c','same':'d'}
         b={'new.tkape':'a','x.mkape':'e','fresh.mkape':'f','same':'d'}

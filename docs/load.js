@@ -2,9 +2,11 @@
 const statusBox=document.createElement('section')
 document.body.prepend(statusBox)
 statusBox.style.cssText='margin:5%;padding:24px'
-statusBox.textContent='Loading shared mappings…'
-function start(data){
- loadShared(data)
+statusBox.textContent='Loading artifact and mapping catalogs…'
+const catalogFiles=['artifacts.json','kape-targets.json','kape-modules.json','mappings.json']
+function start([records,targets,modules,rows]){
+ installCatalog(records,targets,modules)
+ loadShared(rows)
  const script=document.createElement('script')
  script.src='app.js'
  script.onload=()=>{
@@ -15,19 +17,25 @@ function start(data){
  document.body.append(script)
 }
 function failed(message){
- statusBox.innerHTML='<h2>Open the shared catalog</h2><p></p><label>Choose mappings.json from the docs folder <input type=file accept=".json"></label>'
+ statusBox.innerHTML='<h2>Open the shared catalog</h2><p></p><label>Select all four JSON files from docs together <input type=file multiple accept=".json"></label><code>'+catalogFiles.join(', ')+'</code>'
  statusBox.querySelector('p').textContent=message
  statusBox.querySelector('input').onchange=async e=>{
-  const file=e.target.files[0]
-  if(file)try{start(JSON.parse(await file.text()))}catch(err){failed(err.message)}
+  const files=Array.from(e.target.files)
+  try{start(await Promise.all(catalogFiles.map(async name=>{
+   const f=files.find(x=>x.name===name)
+   if(!f)throw Error('Missing '+name)
+   return JSON.parse(await f.text())
+  })))}catch(err){failed(err.message)}
  }
 }
 async function boot(){
- if(location.protocol==='file:')return failed('When opening index.html from disk, select the JSON file manually or use the local server in the README.')
+ if(location.protocol==='file:')return failed('Choose the files below or use the local server in the README.')
  try{
-  const res=await fetch('mappings.json',{cache:'no-store'})
-  if(!res.ok)throw Error('HTTP '+res.status)
-  start(await res.json())
- }catch(err){failed('Could not load mappings.json. '+err.message)}
+  start(await Promise.all(catalogFiles.map(async name=>{
+   const res=await fetch(name,{cache:'no-store'})
+   if(!res.ok)throw Error(name+' HTTP '+res.status)
+   return res.json()
+  })))
+ }catch(err){failed('Could not load catalog. '+err.message)}
 }
 boot()

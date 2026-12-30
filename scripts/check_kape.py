@@ -79,6 +79,14 @@ def report(old,new,changes,db,rows):
     lines.append('Renames require a unique identical file hash. A move with edits can appear as a removal and an addition. Impact lists candidate references from artifact defaults and shared overrides.')
     return '\n'.join(lines)+'\n'
 
+def read_catalog():
+    def read(name):return json.loads((ROOT/'docs'/name).read_bytes())
+    db,_=json.JSONDecoder().raw_decode((ROOT/'docs/data.js').read_text(encoding='utf8').split('=',1)[1].lstrip())
+    db['kape']=read('kape-targets.json')
+    db['modules']=read('kape-modules.json')
+    db['artifacts']=[dict(name=a['name'],k=' '.join(a.get('kape_targets',[])) or '-',modules=a.get('kape_modules',[])) for a in read('artifacts.json')]
+    return db
+
 def main():
     cli=argparse.ArgumentParser()
     cli.add_argument('--cache',type=Path,help='Directory of GitHub tree responses for offline verification')
@@ -90,7 +98,7 @@ def main():
         print('No new KapeFiles revision since '+old)
         return
     _,a=tree(old,args.cache)
-    db=json.loads((ROOT/'docs/data.js').read_text(encoding='utf8').split('=',1)[1].strip().rstrip(';'))
+    db=read_catalog()
     rows=json.loads((ROOT/'docs/mappings.json').read_bytes())
     text=report(old,new,compare(a,b),db,rows)
     print(text)

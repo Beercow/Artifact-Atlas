@@ -1,0 +1,2608 @@
+[
+  {
+    "name": "Process creation",
+    "category": "Event logs",
+    "locations": [
+      "Security.evtx · 4688"
+    ],
+    "description": "Inspect image, creator and command line when enabled. Command arguments are optional.",
+    "parser": "EvtxECmd",
+    "kape_targets": [
+      "EventLogs"
+    ],
+    "kape_modules": [
+      "EvtxECmd"
+    ],
+    "references": [],
+    "tiles": [
+      97
+    ]
+  },
+  {
+    "name": "Sysmon",
+    "category": "Event logs",
+    "locations": [
+      "Microsoft-Windows-Sysmon/Operational · 1, 3, 10, 11, 12–14, 19–22, 23, 26"
+    ],
+    "description": "Use ProcessGuid to join events. Coverage depends on configuration and retention.",
+    "parser": "EvtxECmd",
+    "kape_targets": [
+      "EventLogs"
+    ],
+    "kape_modules": [
+      "EvtxECmd"
+    ],
+    "references": [],
+    "tiles": [
+      111
+    ]
+  },
+  {
+    "name": "PowerShell script blocks",
+    "category": "Event logs",
+    "locations": [
+      "Microsoft-Windows-PowerShell/Operational · 4104 | PowerShell logs"
+    ],
+    "description": "Reassemble multipart blocks. Content may be logged before a command succeeds.",
+    "parser": "EvtxECmd",
+    "kape_targets": [
+      "EventLogs"
+    ],
+    "kape_modules": [
+      "EvtxECmd"
+    ],
+    "references": [],
+    "tiles": [
+      110
+    ]
+  },
+  {
+    "name": "Task Scheduler",
+    "category": "Event logs",
+    "locations": [
+      "Security.evtx · 4698, 4702 | TaskScheduler/Operational · 106, 200, 201"
+    ],
+    "description": "Compare creation and update XML with action start and completion.",
+    "parser": "EvtxECmd",
+    "kape_targets": [
+      "EventLogs"
+    ],
+    "kape_modules": [
+      "EvtxECmd"
+    ],
+    "references": [],
+    "tiles": [
+      38
+    ]
+  },
+  {
+    "name": "Service installation",
+    "category": "Event logs",
+    "locations": [
+      "System.evtx · 7045 | Security.evtx · 4697 | System.evtx · 7036 (state change)"
+    ],
+    "description": "Installation records include service name and path. Confirm execution separately.",
+    "parser": "EvtxECmd",
+    "kape_targets": [
+      "EventLogs"
+    ],
+    "kape_modules": [
+      "EvtxECmd"
+    ],
+    "references": [],
+    "tiles": [
+      122
+    ]
+  },
+  {
+    "name": "Authentication",
+    "category": "Event logs",
+    "locations": [
+      "Security.evtx · 4624, 4625, 4648"
+    ],
+    "description": "Check logon type, SID, source address and logon ID. Network logons are shared across protocols.",
+    "parser": "EvtxECmd",
+    "kape_targets": [
+      "EventLogs"
+    ],
+    "kape_modules": [
+      "EvtxECmd",
+      "LogParser_LogonLogoffEvents"
+    ],
+    "references": [],
+    "tiles": [
+      73
+    ]
+  },
+  {
+    "name": "RDP sessions",
+    "category": "Event logs",
+    "locations": [
+      "TerminalServices-LocalSessionManager/Operational · 21, 24, 25 | RemoteConnectionManager/Operational · 1149"
+    ],
+    "description": "Distinguish authentication from session creation and reconnection.",
+    "parser": "EvtxECmd",
+    "kape_targets": [
+      "EventLogs"
+    ],
+    "kape_modules": [
+      "EvtxECmd",
+      "EvtxECmd_RDP"
+    ],
+    "references": [],
+    "tiles": [
+      109
+    ]
+  },
+  {
+    "name": "SMB share auditing",
+    "category": "Event logs",
+    "locations": [
+      "Security.evtx · 5140, 5145 | SMBClient and SMBServer channels"
+    ],
+    "description": "Check share, source IP, relative path and requested access. An access check alone cannot confirm a write.",
+    "parser": "EvtxECmd",
+    "kape_targets": [
+      "EventLogs"
+    ],
+    "kape_modules": [
+      "EvtxECmd",
+      "LogParser_DetailedNetworkShareAccess"
+    ],
+    "references": [],
+    "tiles": [
+      14
+    ]
+  },
+  {
+    "name": "WinRM",
+    "category": "Event logs",
+    "locations": [
+      "Microsoft-Windows-WinRM/Operational"
+    ],
+    "description": "Correlate remote shell activity with wsmprovhost.exe and network logons.",
+    "parser": "EvtxECmd",
+    "kape_targets": [
+      "EventLogs"
+    ],
+    "kape_modules": [
+      "EvtxECmd"
+    ],
+    "references": [],
+    "tiles": [
+      3
+    ]
+  },
+  {
+    "name": "WMI Activity",
+    "category": "Event logs",
+    "locations": [
+      "Microsoft-Windows-WMI-Activity/Operational · 5857–5861"
+    ],
+    "description": "Inspect client process, namespace and consumer information where recorded.",
+    "parser": "EvtxECmd",
+    "kape_targets": [
+      "EventLogs"
+    ],
+    "kape_modules": [
+      "EvtxECmd"
+    ],
+    "references": [],
+    "tiles": []
+  },
+  {
+    "name": "Account creation",
+    "category": "Event logs",
+    "locations": [
+      "Security.evtx · 4720"
+    ],
+    "description": "Review target SID and subject. Check whether the system is a domain controller.",
+    "parser": "EvtxECmd",
+    "kape_targets": [
+      "EventLogs"
+    ],
+    "kape_modules": [
+      "EvtxECmd"
+    ],
+    "references": [],
+    "tiles": [
+      85
+    ]
+  },
+  {
+    "name": "Log clearing",
+    "category": "Event logs",
+    "locations": [
+      "Security.evtx · 1102 | System.evtx · 104"
+    ],
+    "description": "Identify cleared channel and subject where available. Routine administration can also clear logs.",
+    "parser": "EvtxECmd",
+    "kape_targets": [
+      "EventLogs"
+    ],
+    "kape_modules": [
+      "EvtxECmd"
+    ],
+    "references": [],
+    "tiles": []
+  },
+  {
+    "name": "Defender",
+    "category": "Event logs",
+    "locations": [
+      "Microsoft-Windows-Windows Defender/Operational · 1116, 1117, 5001, 5007 | %ProgramData%\\Microsoft\\Windows Defender\\Support"
+    ],
+    "description": "Review detection, remediation and configuration events separately. Policy refresh can cause changes.",
+    "parser": "EvtxECmd / text review",
+    "kape_targets": [
+      "EventLogs",
+      "WindowsDefender"
+    ],
+    "kape_modules": [
+      "EvtxECmd",
+      "PowerShell_ConvertWindowsDefenderMPLogTo-CSV"
+    ],
+    "references": [],
+    "tiles": [
+      37
+    ]
+  },
+  {
+    "name": "Object access",
+    "category": "Event logs",
+    "locations": [
+      "Security.evtx · 4657, 4663"
+    ],
+    "description": "Requires relevant auditing and SACLs. Inspect object, process and access mask.",
+    "parser": "EvtxECmd",
+    "kape_targets": [
+      "EventLogs"
+    ],
+    "kape_modules": [
+      "EvtxECmd"
+    ],
+    "references": [],
+    "tiles": []
+  },
+  {
+    "name": "Run & RunOnce",
+    "category": "Registry",
+    "locations": [
+      "HKCU or HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run or RunOnce"
+    ],
+    "description": "Check both registry views and resolve environment variables. Values describe configuration.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesUser",
+      "RegistryHivesSystem"
+    ],
+    "kape_modules": [
+      "RECmd_RegistryASEPs"
+    ],
+    "references": [],
+    "tiles": [
+      54
+    ]
+  },
+  {
+    "name": "Services",
+    "category": "Registry",
+    "locations": [
+      "SYSTEM\\CurrentControlSet\\Services"
+    ],
+    "description": "Review ImagePath, Start and Parameters\\ServiceDll. Resolve the active control set offline.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesSystem"
+    ],
+    "kape_modules": [
+      "RECmd_SystemASEPs"
+    ],
+    "references": [],
+    "tiles": [
+      46
+    ]
+  },
+  {
+    "name": "TaskCache",
+    "category": "Registry",
+    "locations": [
+      "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache"
+    ],
+    "description": "Join Tree entries to Tasks by GUID. Compare with task files.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesSystem"
+    ],
+    "kape_modules": [
+      "RECmd_DFIRBatch"
+    ],
+    "references": [],
+    "tiles": [
+      34
+    ]
+  },
+  {
+    "name": "UserAssist",
+    "category": "Registry",
+    "locations": [
+      "NTUSER.DAT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist"
+    ],
+    "description": "Decode ROT13 value names. Explorer-mediated launches provide user context.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesUser"
+    ],
+    "kape_modules": [
+      "RECmd_UserActivity"
+    ],
+    "references": [],
+    "tiles": [
+      77
+    ]
+  },
+  {
+    "name": "RunMRU",
+    "category": "Registry",
+    "locations": [
+      "NTUSER.DAT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU"
+    ],
+    "description": "Review Run dialog strings in MRU order. Verify execution independently.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesUser"
+    ],
+    "kape_modules": [
+      "RECmd_UserActivity"
+    ],
+    "references": [],
+    "tiles": [
+      89
+    ]
+  },
+  {
+    "name": "USBSTOR",
+    "category": "Registry",
+    "locations": [
+      "SYSTEM\\CurrentControlSet\\Enum\\USBSTOR"
+    ],
+    "description": "Device enumeration can identify storage hardware. Establish file transfer separately.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesSystem"
+    ],
+    "kape_modules": [
+      "RECmd_DFIRBatch"
+    ],
+    "references": [],
+    "tiles": []
+  },
+  {
+    "name": "RDP client history",
+    "category": "Registry",
+    "locations": [
+      "NTUSER.DAT\\Software\\Microsoft\\Terminal Server Client\\Servers"
+    ],
+    "description": "Check host entries and username hints. Confirm success on the destination.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesUser"
+    ],
+    "kape_modules": [
+      "RECmd_UserActivity"
+    ],
+    "references": [],
+    "tiles": []
+  },
+  {
+    "name": "ShellBags",
+    "category": "Registry",
+    "locations": [
+      "UsrClass.dat\\Local Settings\\Software\\Microsoft\\Windows\\Shell\\BagMRU"
+    ],
+    "description": "Directory interaction can reveal staging or removable paths. It does not establish copying.",
+    "parser": "ShellBags Explorer",
+    "kape_targets": [
+      "RegistryHivesUser"
+    ],
+    "kape_modules": [
+      "SBECmd"
+    ],
+    "references": [],
+    "tiles": [
+      101
+    ]
+  },
+  {
+    "name": "BAM / DAM",
+    "category": "Registry",
+    "locations": [
+      "SYSTEM\\CurrentControlSet\\Services\\bam\\State\\UserSettings or dam equivalent"
+    ],
+    "description": "Compare per-SID executable paths and timestamps. Coverage varies by build.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesSystem"
+    ],
+    "kape_modules": [
+      "RECmd_UserActivity"
+    ],
+    "references": [],
+    "tiles": [
+      56
+    ]
+  },
+  {
+    "name": "SAM hive",
+    "category": "Registry",
+    "locations": [
+      "%SystemRoot%\\System32\\config\\SAM"
+    ],
+    "description": "Check local account records against creation and logon events. Normal hive presence is expected.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesSystem"
+    ],
+    "kape_modules": [
+      "RECmd_DFIRBatch"
+    ],
+    "references": [],
+    "tiles": [
+      71
+    ]
+  },
+  {
+    "name": "Prefetch",
+    "category": "Files & logs",
+    "locations": [
+      "%SystemRoot%\\Prefetch\\*.pf"
+    ],
+    "description": "Review executable name, run times and referenced paths. Prefetch lacks full arguments and user attribution.",
+    "parser": "PECmd",
+    "kape_targets": [
+      "Prefetch"
+    ],
+    "kape_modules": [
+      "PECmd"
+    ],
+    "references": [],
+    "tiles": [
+      51
+    ]
+  },
+  {
+    "name": "Startup folders",
+    "category": "Files & logs",
+    "locations": [
+      "%APPDATA% or %ProgramData%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup"
+    ],
+    "description": "Resolve shortcut targets and compare creation with the next logon.",
+    "parser": "LECmd / file review",
+    "kape_targets": [
+      "StartupFolders"
+    ],
+    "kape_modules": [
+      "LECmd"
+    ],
+    "references": [],
+    "tiles": [
+      19
+    ]
+  },
+  {
+    "name": "Task definitions",
+    "category": "Files & logs",
+    "locations": [
+      "%SystemRoot%\\System32\\Tasks"
+    ],
+    "description": "Read task XML actions, triggers and principal. A definition does not confirm a run.",
+    "parser": "Task XML viewer",
+    "kape_targets": [
+      "ScheduledTasks"
+    ],
+    "kape_modules": [
+      "PowerShell_ParseScheduledTasks"
+    ],
+    "references": [],
+    "tiles": []
+  },
+  {
+    "name": "PSReadLine history",
+    "category": "Files & logs",
+    "locations": [
+      "%APPDATA%\\Microsoft\\Windows\\PowerShell\\PSReadLine\\ConsoleHost_history.txt"
+    ],
+    "description": "Interactive history can omit commands, lacks reliable per-line times and does not show success.",
+    "parser": "Text / log review",
+    "kape_targets": [
+      "PowerShellConsole"
+    ],
+    "kape_modules": [
+      "PowerShell_ConvertPSHistoryTo-CSV"
+    ],
+    "references": [],
+    "tiles": []
+  },
+  {
+    "name": "OneDrive sync logs",
+    "category": "Files & logs",
+    "locations": [
+      "%LOCALAPPDATA%\\Microsoft\\OneDrive\\logs\\<account>\\*.odl*"
+    ],
+    "description": "Review sync operations with OneDriveExplorer. Verify upload direction and account against cloud audit records.",
+    "parser": "OneDriveExplorer",
+    "kape_targets": [
+      "OneDrive_Metadata"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": []
+  },
+  {
+    "name": "Email stores",
+    "category": "Files & logs",
+    "locations": [
+      "%LOCALAPPDATA%\\Microsoft\\Outlook\\*.ost | Documents\\Outlook Files\\*.pst"
+    ],
+    "description": "Inspect headers, message URLs, attachments and delivery times. Local caches can be incomplete.",
+    "parser": "Outlook / libpff on a working copy",
+    "kape_targets": [
+      "OutlookPSTOST"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      40
+    ]
+  },
+  {
+    "name": "LNK files",
+    "category": "Files & logs",
+    "locations": [
+      "%APPDATA%\\Microsoft\\Windows\\Recent\\*.lnk"
+    ],
+    "description": "Compare target path, volume serial and network share with independent activity.",
+    "parser": "LECmd",
+    "kape_targets": [
+      "LNKFilesAndJumpLists"
+    ],
+    "kape_modules": [
+      "LECmd"
+    ],
+    "references": [],
+    "tiles": [
+      76
+    ]
+  },
+  {
+    "name": "Jump Lists",
+    "category": "Files & logs",
+    "locations": [
+      "%APPDATA%\\Microsoft\\Windows\\Recent\\AutomaticDestinations"
+    ],
+    "description": "Associate recent targets with applications. Pinned items may persist long after use.",
+    "parser": "JLECmd",
+    "kape_targets": [
+      "JumpLists"
+    ],
+    "kape_modules": [
+      "JLECmd"
+    ],
+    "references": [],
+    "tiles": [
+      64
+    ]
+  },
+  {
+    "name": "Recycle Bin",
+    "category": "Files & logs",
+    "locations": [
+      "$Recycle.Bin\\<SID>\\$I* and $R*"
+    ],
+    "description": "Pair metadata and content by suffix. Many deletion methods bypass the bin.",
+    "parser": "RBCmd",
+    "kape_targets": [
+      "RecycleBin_InfoFiles",
+      "RecycleBin_DataFiles"
+    ],
+    "kape_modules": [
+      "RBCmd"
+    ],
+    "references": [],
+    "tiles": [
+      102
+    ]
+  },
+  {
+    "name": "Firewall log",
+    "category": "Files & logs",
+    "locations": [
+      "%SystemRoot%\\System32\\LogFiles\\Firewall\\pfirewall.log"
+    ],
+    "description": "When enabled, check direction and endpoints. Ports alone do not identify applications.",
+    "parser": "Text / log review",
+    "kape_targets": [
+      "WindowsFirewall"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      13
+    ]
+  },
+  {
+    "name": "$MFT",
+    "category": "NTFS",
+    "locations": [
+      "<volume>\\$MFT"
+    ],
+    "description": "Compare file records, parent references and timestamps. Verify content and account separately.",
+    "parser": "MFTECmd",
+    "kape_targets": [
+      "$MFT"
+    ],
+    "kape_modules": [
+      "MFTECmd_$MFT"
+    ],
+    "references": [],
+    "tiles": [
+      124
+    ]
+  },
+  {
+    "name": "$UsnJrnl",
+    "category": "NTFS",
+    "locations": [
+      "<volume>\\$Extend\\$UsnJrnl:$J"
+    ],
+    "description": "Join file references to the MFT and examine create, rename, overwrite and delete reasons. Journal data rolls over.",
+    "parser": "MFTECmd",
+    "kape_targets": [
+      "$J"
+    ],
+    "kape_modules": [
+      "MFTECmd_$J"
+    ],
+    "references": [],
+    "tiles": [
+      100
+    ]
+  },
+  {
+    "name": "$LogFile",
+    "category": "NTFS",
+    "locations": [
+      "<volume>\\$LogFile"
+    ],
+    "description": "Review recent NTFS metadata transactions. Retention is short and process attribution is limited.",
+    "parser": "MFTECmd",
+    "kape_targets": [
+      "$LogFile"
+    ],
+    "kape_modules": [
+      "MFTECmd_$LogFile"
+    ],
+    "references": [],
+    "tiles": [
+      112
+    ]
+  },
+  {
+    "name": "Zone.Identifier",
+    "category": "NTFS",
+    "locations": [
+      "<file>:Zone.Identifier"
+    ],
+    "description": "Check ZoneId, HostUrl and ReferrerUrl where present. Internet origin alone does not establish phishing.",
+    "parser": "NTFS stream viewer",
+    "kape_targets": [],
+    "kape_modules": [],
+    "references": [],
+    "tiles": []
+  },
+  {
+    "name": "Browser history",
+    "category": "Databases",
+    "locations": [
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\<profile>\\History or Chrome equivalent | Firefox profiles\\places.sqlite"
+    ],
+    "description": "Join visits and downloads with URL chains and target paths. A storage site visit cannot establish an upload.",
+    "parser": "Hindsight / SQLite viewer",
+    "kape_targets": [
+      "Chrome",
+      "EdgeChromium",
+      "Firefox"
+    ],
+    "kape_modules": [
+      "BrowserParser"
+    ],
+    "references": [],
+    "tiles": [
+      33
+    ]
+  },
+  {
+    "name": "SRUM",
+    "category": "Databases",
+    "locations": [
+      "%SystemRoot%\\System32\\sru\\SRUDB.dat"
+    ],
+    "description": "Review per-application and user network byte totals. Aggregates lack file names and remote destinations.",
+    "parser": "SrumECmd",
+    "kape_targets": [
+      "SRUM"
+    ],
+    "kape_modules": [
+      "SrumECmd"
+    ],
+    "references": [],
+    "tiles": [
+      66
+    ]
+  },
+  {
+    "name": "OneDrive sync database",
+    "category": "Databases",
+    "locations": [
+      "%LOCALAPPDATA%\\Microsoft\\OneDrive\\settings\\<account>\\SyncEngineDatabase.db"
+    ],
+    "description": "Resolve resource IDs and paths with OneDriveExplorer. Synced metadata or hydration alone cannot establish outbound transfer.",
+    "parser": "OneDriveExplorer",
+    "kape_targets": [
+      "OneDrive_Metadata"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": []
+  },
+  {
+    "name": "BITS jobs",
+    "category": "Databases",
+    "locations": [
+      "%ProgramData%\\Microsoft\\Network\\Downloader\\qmgr.db"
+    ],
+    "description": "Review job owner, URL, local path, direction and completion status.",
+    "parser": "BitsParser",
+    "kape_targets": [
+      "BITS"
+    ],
+    "kape_modules": [
+      "BitsParser"
+    ],
+    "references": [],
+    "tiles": [
+      62
+    ]
+  },
+  {
+    "name": "WMI repository",
+    "category": "Databases",
+    "locations": [
+      "%SystemRoot%\\System32\\wbem\\Repository\\OBJECTS.DATA"
+    ],
+    "description": "Correlate permanent subscription objects and bindings with live or logged activity.",
+    "parser": "PyWMIPersistenceFinder",
+    "kape_targets": [
+      "WBEM"
+    ],
+    "kape_modules": [
+      "WMI-Parser"
+    ],
+    "references": [],
+    "tiles": [
+      68
+    ]
+  },
+  {
+    "name": "Physical memory",
+    "category": "Memory",
+    "locations": [
+      "Acquired Windows RAM image"
+    ],
+    "description": "Review process trees, command lines, modules and sockets. Findings reflect the acquisition instant. Acquire live RAM separately before shutdown.",
+    "parser": "Volatility 3",
+    "kape_targets": [],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      115
+    ]
+  },
+  {
+    "name": "Crash dumps",
+    "category": "Memory",
+    "locations": [
+      "%LOCALAPPDATA%\\CrashDumps | %SystemRoot%\\MEMORY.DMP"
+    ],
+    "description": "Identify the dumped process and collection cause. Ordinary crashes can produce legitimate dumps. WER covers local crash dumps, collect MEMORY.DMP separately. Keep full crash dumps separate from small minidumps.",
+    "parser": "WinDbg",
+    "kape_targets": [
+      "WER"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": []
+  },
+  {
+    "name": "AppLocker events",
+    "category": "Event logs",
+    "locations": [
+      "Microsoft-Windows-AppLocker / EXE and DLL, MSI and Script"
+    ],
+    "description": "Distinguish audit-only decisions, blocks and allowed launches.",
+    "parser": "EvtxECmd",
+    "kape_targets": [
+      "EventLogs"
+    ],
+    "kape_modules": [
+      "EvtxECmd"
+    ],
+    "references": [],
+    "tiles": [
+      1
+    ]
+  },
+  {
+    "name": "NTLM logs",
+    "category": "Event logs",
+    "locations": [
+      "Microsoft-Windows-NTLM/Operational and Security 4776"
+    ],
+    "description": "Compare validation source and destination. NTLM alone cannot prove pass-the-hash.",
+    "parser": "EvtxECmd",
+    "kape_targets": [
+      "EventLogs"
+    ],
+    "kape_modules": [
+      "EvtxECmd"
+    ],
+    "references": [],
+    "tiles": [
+      2
+    ]
+  },
+  {
+    "name": "OneDrive / Google Drive / Dropbox logs",
+    "category": "Files & logs",
+    "locations": [
+      "%LOCALAPPDATA%\\Microsoft\\OneDrive\\logs, %LOCALAPPDATA%\\Google\\DriveFS\\Logs, %APPDATA%\\Dropbox\\logs"
+    ],
+    "description": "Check account, direction and completion. Vendor target contents and log formats differ.",
+    "parser": "OneDriveExplorer / vendor log review",
+    "kape_targets": [
+      "OneDrive_Metadata",
+      "GoogleDrive_Metadata",
+      "Dropbox_Metadata"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      4
+    ]
+  },
+  {
+    "name": "SSH authorized keys",
+    "category": "Files & logs",
+    "locations": [
+      "%USERPROFILE%\\.ssh\\authorized_keys or %ProgramData%\\ssh\\administrators_authorized_keys"
+    ],
+    "description": "Compare key additions to approved access. OpenSSHServer also collects sensitive host keys.",
+    "parser": "Text / log review",
+    "kape_targets": [
+      "OpenSSHServer"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      5
+    ]
+  },
+  {
+    "name": "SYSVOL folder",
+    "category": "Files & logs",
+    "locations": [
+      "%SystemRoot%\\SYSVOL\\domain\\Policies and Scripts"
+    ],
+    "description": "Inspect domain policy revisions and logon scripts on a domain controller.",
+    "parser": "Policy Analyzer / script review",
+    "kape_targets": [
+      "ActiveDirectorySysvol"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      6
+    ]
+  },
+  {
+    "name": "StartupInfo XML",
+    "category": "Files & logs",
+    "locations": [
+      "%SystemRoot%\\System32\\WDI\\LogFiles\\StartupInfo"
+    ],
+    "description": "Check boot-time process records and match paths to persistence entries.",
+    "parser": "XML viewer",
+    "kape_targets": [
+      "StartupInfo"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      7
+    ]
+  },
+  {
+    "name": "AppX packages",
+    "category": "Files & logs",
+    "locations": [
+      "%ProgramFiles%\\WindowsApps and %LOCALAPPDATA%\\Packages"
+    ],
+    "description": "Review package provenance. Check which manifests the target includes before collecting app data.",
+    "parser": "AppxManifest XML review",
+    "kape_targets": [
+      "AppXPackages"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      8
+    ]
+  },
+  {
+    "name": "NTDS EDB logs",
+    "category": "Files & logs",
+    "locations": [
+      "%SystemRoot%\\NTDS\\edb*.log on domain controllers"
+    ],
+    "description": "Normal ESE transactions cannot prove copying. Preserve matching database and logs only within scope.",
+    "parser": "ESE log inspection",
+    "kape_targets": [
+      "ActiveDirectoryNTDS"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      9
+    ]
+  },
+  {
+    "name": "SCCM agent files and logs",
+    "category": "Files & logs",
+    "locations": [
+      "%SystemRoot%\\CCM\\Logs"
+    ],
+    "description": "Compare deployment IDs, source and execution times with approved jobs.",
+    "parser": "CMTrace",
+    "kape_targets": [
+      "SCCMClientLogs"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      10
+    ]
+  },
+  {
+    "name": "Script files",
+    "category": "Files & logs",
+    "locations": [
+      "Case-specific paths for .vbs, .ps1, .bat, .cmd and .py"
+    ],
+    "description": "Read content without executing. Match file hashes and paths to process logs.",
+    "parser": "Static text review",
+    "kape_targets": [],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      11
+    ]
+  },
+  {
+    "name": "FirewallPolicy",
+    "category": "Registry",
+    "locations": [
+      "SYSTEM\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy"
+    ],
+    "description": "Compare rules and profile state with policy history.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesSystem"
+    ],
+    "kape_modules": [
+      "RECmd_DFIRBatch"
+    ],
+    "references": [],
+    "tiles": [
+      12
+    ]
+  },
+  {
+    "name": "Named pipe events",
+    "category": "Event logs",
+    "locations": [
+      "Sysmon/Operational 17, 18 and Security 5145 for IPC$"
+    ],
+    "description": "Identify pipe creator and clients. Common IPC is routine.",
+    "parser": "EvtxECmd",
+    "kape_targets": [
+      "EventLogs"
+    ],
+    "kape_modules": [
+      "EvtxECmd"
+    ],
+    "references": [],
+    "tiles": [
+      15
+    ]
+  },
+  {
+    "name": "Executables in specific directories",
+    "category": "Files & logs",
+    "locations": [
+      "User Temp, Downloads, ProgramData and case-specific paths"
+    ],
+    "description": "Compare location and signer against expected installations. Collect suspect files separately.",
+    "parser": "PEStudio / signature review",
+    "kape_targets": [],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      16
+    ]
+  },
+  {
+    "name": "WMI MOF files",
+    "category": "Files & logs",
+    "locations": [
+      "%SystemRoot%\\System32\\wbem and application MOF paths"
+    ],
+    "description": "Look for consumer and filter declarations. Confirm registration in the repository.",
+    "parser": "Text / log review",
+    "kape_targets": [
+      "MOF"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      17
+    ]
+  },
+  {
+    "name": "VPN agent logs",
+    "category": "Files & logs",
+    "locations": [
+      "Vendor directories under ProgramData and AppData"
+    ],
+    "description": "Match remote sessions to identity logs. Choose the installed client only.",
+    "parser": "Vendor log review",
+    "kape_targets": [
+      "OpenVPNClient",
+      "FortiClientVPN"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      18
+    ]
+  },
+  {
+    "name": "Netlogon log",
+    "category": "Files & logs",
+    "locations": [
+      "%SystemRoot%\\debug\\netlogon.log"
+    ],
+    "description": "Debug logging is optional. Review domain authentication and account context.",
+    "parser": "Text / log review",
+    "kape_targets": [],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      20
+    ]
+  },
+  {
+    "name": "DNS hosts file",
+    "category": "Files & logs",
+    "locations": [
+      "%SystemRoot%\\System32\\drivers\\etc\\hosts"
+    ],
+    "description": "Check unexpected mappings against earlier versions and the responsible process.",
+    "parser": "Text / log review",
+    "kape_targets": [
+      "HostsFile"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      21
+    ]
+  },
+  {
+    "name": "Web access logs",
+    "category": "Files & logs",
+    "locations": [
+      "Apache logs\\access.log or NGINX logs\\access.log"
+    ],
+    "description": "Check request, status, source IP and server process activity. Select the installed server.",
+    "parser": "GoAccess / log review",
+    "kape_targets": [
+      "ApacheAccessLog",
+      "NGINXLogs"
+    ],
+    "kape_modules": [
+      "LogParser_ApacheAccessLogs"
+    ],
+    "references": [],
+    "tiles": [
+      22
+    ]
+  },
+  {
+    "name": "Office cache and saved documents",
+    "category": "Files & logs",
+    "locations": [
+      "%LOCALAPPDATA%\\Microsoft\\Office\\16.0\\OfficeFileCache and document paths"
+    ],
+    "description": "Check cache relationships and document origin. Saved originals may require separate collection.",
+    "parser": "oletools / Office metadata review",
+    "kape_targets": [
+      "OfficeDocumentCache",
+      "OfficeAutosave"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      23
+    ]
+  },
+  {
+    "name": "TypedURLs",
+    "category": "Registry",
+    "locations": [
+      "NTUSER.DAT\\Software\\Microsoft\\Internet Explorer\\TypedURLs"
+    ],
+    "description": "Legacy address history is not evidence of a successful visit.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesUser"
+    ],
+    "kape_modules": [
+      "RECmd_UserActivity"
+    ],
+    "references": [],
+    "tiles": [
+      24
+    ]
+  },
+  {
+    "name": "Group Policy files and logs",
+    "category": "Files & logs",
+    "locations": [
+      "%SystemRoot%\\System32\\GroupPolicy and GroupPolicy/Operational"
+    ],
+    "description": "Compare effective policy with domain versions and application events.",
+    "parser": "Registry.pol viewer / EvtxECmd",
+    "kape_targets": [
+      "GroupPolicy",
+      "EventLogs"
+    ],
+    "kape_modules": [
+      "EvtxECmd"
+    ],
+    "references": [],
+    "tiles": [
+      25
+    ]
+  },
+  {
+    "name": "AMSI logs",
+    "category": "Event logs",
+    "locations": [
+      "Microsoft-Antimalware-Scan-Interface ETW or Defender/Operational"
+    ],
+    "description": "AMSI traces require prior capture. Defender detections only cover a subset.",
+    "parser": "WPA / EvtxECmd",
+    "kape_targets": [
+      "EventLogs",
+      "EventTraceLogs"
+    ],
+    "kape_modules": [
+      "EvtxECmd"
+    ],
+    "references": [],
+    "tiles": [
+      26
+    ]
+  },
+  {
+    "name": "Web Application Proxy logs",
+    "category": "Event logs",
+    "locations": [
+      "Microsoft-Windows-WebApplicationProxy/Admin and session channels"
+    ],
+    "description": "Review publication, authentication and backend errors on proxy servers.",
+    "parser": "EvtxECmd",
+    "kape_targets": [
+      "EventLogs"
+    ],
+    "kape_modules": [
+      "EvtxECmd"
+    ],
+    "references": [],
+    "tiles": [
+      27
+    ]
+  },
+  {
+    "name": "Virtualization application files and logs",
+    "category": "Files & logs",
+    "locations": [
+      "VMware vmware.log or VirtualBox VMs\\*\\Logs"
+    ],
+    "description": "Compare virtual machine creation and power events with expected use. Inventory may omit VM logs.",
+    "parser": "Vendor log and VM configuration review",
+    "kape_targets": [
+      "VirtualBoxLogs",
+      "VirtualBoxConfig",
+      "VMwareInventory"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      28
+    ]
+  },
+  {
+    "name": "WinGet activity",
+    "category": "Files & logs",
+    "locations": [
+      "%LOCALAPPDATA%\\Packages\\Microsoft.DesktopAppInstaller_*\\LocalState\\DiagOutputDir"
+    ],
+    "description": "Check installer source, package name and exit code.",
+    "parser": "Text / log review",
+    "kape_targets": [],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      29
+    ]
+  },
+  {
+    "name": "INetCache / CryptnetUrlCache",
+    "category": "Files & logs",
+    "locations": [
+      "%LOCALAPPDATA%\\Microsoft\\Windows\\INetCache and %USERPROFILE%\\AppData\\LocalLow\\Microsoft\\CryptnetUrlCache"
+    ],
+    "description": "Compare cached URL and content to download events. Certificate lookups are common.",
+    "parser": "CryptnetURLCacheParser / cache review",
+    "kape_targets": [
+      "CertUtil",
+      "BrowserCache"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      30
+    ]
+  },
+  {
+    "name": "Windows driver files",
+    "category": "Files & logs",
+    "locations": [
+      "%SystemRoot%\\System32\\drivers\\*.sys"
+    ],
+    "description": "Verify driver identity and correlate load events with service changes.",
+    "parser": "Sigcheck / PEStudio",
+    "kape_targets": [
+      "Drivers"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      31
+    ]
+  },
+  {
+    "name": "Volume Shadow Copies",
+    "category": "Files & logs",
+    "locations": [
+      "VSS snapshots of relevant volumes"
+    ],
+    "description": "Compare snapshots and backup history. Acquire snapshot data separately when available.",
+    "parser": "vshadowinfo / mounted snapshot comparison",
+    "kape_targets": [],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      32
+    ]
+  },
+  {
+    "name": "OpenSave / LastVisited MRU",
+    "category": "Registry",
+    "locations": [
+      "NTUSER.DAT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU and LastVisitedPidlMRU"
+    ],
+    "description": "A dialog selection does not confirm a completed save or transfer.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesUser"
+    ],
+    "kape_modules": [
+      "RECmd_UserActivity"
+    ],
+    "references": [],
+    "tiles": [
+      35
+    ]
+  },
+  {
+    "name": "Sysinternals",
+    "category": "Registry",
+    "locations": [
+      "NTUSER.DAT\\Software\\Sysinternals"
+    ],
+    "description": "Check tool-specific settings and EULA records. Tool presence is ambiguous.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesUser"
+    ],
+    "kape_modules": [
+      "RECmd_DFIRBatch"
+    ],
+    "references": [],
+    "tiles": [
+      36
+    ]
+  },
+  {
+    "name": "USB devices • setup logs and events",
+    "category": "Files & logs",
+    "locations": [
+      "%SystemRoot%\\INF\\setupapi.dev.log and device event logs"
+    ],
+    "description": "Correlate serials with USBSTOR, mounts and file writes. Setup time may be first installation.",
+    "parser": "USB Detective / EvtxECmd",
+    "kape_targets": [
+      "USBDevicesLogs",
+      "EventLogs",
+      "RegistryHivesSystem"
+    ],
+    "kape_modules": [
+      "EvtxECmd"
+    ],
+    "references": [],
+    "tiles": [
+      39
+    ]
+  },
+  {
+    "name": "WSL system files and logs",
+    "category": "Files & logs",
+    "locations": [
+      "%LOCALAPPDATA%\\Packages\\*\\LocalState\\ext4.vhdx and WSL profile paths"
+    ],
+    "description": "Review Linux-side activity separately. Virtual disks can be large and stored elsewhere.",
+    "parser": "Read-only ext4 viewer / shell history review",
+    "kape_targets": [
+      "LinuxOnWindowsProfileFiles",
+      "VirtualDisks"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      41
+    ]
+  },
+  {
+    "name": "RDP cache and RDP Jump Lists",
+    "category": "Files & logs",
+    "locations": [
+      "%LOCALAPPDATA%\\Microsoft\\Terminal Server Client\\Cache and Recent\\AutomaticDestinations"
+    ],
+    "description": "Compare cached screen fragments with destinations and session times.",
+    "parser": "bmc-tools / JLECmd",
+    "kape_targets": [
+      "RDPCache",
+      "RDPJumplist"
+    ],
+    "kape_modules": [
+      "JLECmd",
+      "BMC-Tools_RDPBitmapCacheParser"
+    ],
+    "references": [],
+    "tiles": [
+      42
+    ]
+  },
+  {
+    "name": "IIS log files",
+    "category": "Files & logs",
+    "locations": [
+      "%SystemDrive%\\inetpub\\logs\\LogFiles"
+    ],
+    "description": "Compare paths, status and request timing with worker process events.",
+    "parser": "Log Parser / W3C log review",
+    "kape_targets": [
+      "IISLogFiles"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      43
+    ]
+  },
+  {
+    "name": "Explorer FeatureUsage",
+    "category": "Registry",
+    "locations": [
+      "NTUSER.DAT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage"
+    ],
+    "description": "Taskbar interaction counts provide user context only.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesUser"
+    ],
+    "kape_modules": [
+      "RECmd_UserActivity"
+    ],
+    "references": [],
+    "tiles": [
+      44
+    ]
+  },
+  {
+    "name": "File History database",
+    "category": "Databases",
+    "locations": [
+      "%LOCALAPPDATA%\\Microsoft\\Windows\\FileHistory\\Configuration\\Catalog*.edb"
+    ],
+    "description": "Look for earlier file versions and backup locations. Verify catalog path on backup media.",
+    "parser": "ESEDatabaseView",
+    "kape_targets": [],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      45
+    ]
+  },
+  {
+    "name": "TypedPaths",
+    "category": "Registry",
+    "locations": [
+      "NTUSER.DAT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\TypedPaths"
+    ],
+    "description": "Explorer address entries indicate possible navigation to folders or shares.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesUser"
+    ],
+    "kape_modules": [
+      "RECmd_UserActivity"
+    ],
+    "references": [],
+    "tiles": [
+      47
+    ]
+  },
+  {
+    "name": "BBI hive",
+    "category": "Registry",
+    "locations": [
+      "%SystemRoot%\\System32\\config\\BBI"
+    ],
+    "description": "Review boot-related state against a baseline. Hive content is build dependent.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesOther"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      48
+    ]
+  },
+  {
+    "name": "Other specific files",
+    "category": "Files & logs",
+    "locations": [
+      "Case-defined file paths and relevant application directories"
+    ],
+    "description": "Define the relevant paths from the case timeline before targeted acquisition.",
+    "parser": "File signature and metadata review",
+    "kape_targets": [],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      49
+    ]
+  },
+  {
+    "name": "Data transfer tool logs",
+    "category": "Files & logs",
+    "locations": [
+      "WinSCP, FileZilla or AzCopy profiles and logs"
+    ],
+    "description": "Verify transfers and direction. Some targets only preserve configuration.",
+    "parser": "Vendor log review",
+    "kape_targets": [
+      "WinSCP",
+      "FileZillaClient",
+      "MicrosoftAzureCopy"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      50
+    ]
+  },
+  {
+    "name": "Program Compatibility Assistant (PCA)",
+    "category": "Files & logs",
+    "locations": [
+      "%SystemRoot%\\appcompat\\pca\\Pca*"
+    ],
+    "description": "Correlate launch paths and timestamps with process records on supported builds.",
+    "parser": "PCA text review",
+    "kape_targets": [
+      "AppCompatPCA"
+    ],
+    "kape_modules": [
+      "PowerShell_PCAParser"
+    ],
+    "references": [],
+    "tiles": [
+      52
+    ]
+  },
+  {
+    "name": "RecentDocs",
+    "category": "Registry",
+    "locations": [
+      "NTUSER.DAT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RecentDocs"
+    ],
+    "description": "Review extension subkeys and MRU order. Recent entries may outlast files.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesUser"
+    ],
+    "kape_modules": [
+      "RECmd_UserActivity"
+    ],
+    "references": [],
+    "tiles": [
+      53
+    ]
+  },
+  {
+    "name": "Tracing key",
+    "category": "Registry",
+    "locations": [
+      "SOFTWARE\\Microsoft\\Tracing"
+    ],
+    "description": "RAS tracing keys may identify network-capable programs. Verify actual connections elsewhere.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesSystem"
+    ],
+    "kape_modules": [
+      "RECmd_DFIRBatch"
+    ],
+    "references": [],
+    "tiles": [
+      55
+    ]
+  },
+  {
+    "name": "OneDrive Microsoft.ListSync.db",
+    "category": "Databases",
+    "locations": [
+      "%LOCALAPPDATA%\\Microsoft\\OneDrive\\ListSync\\*\\settings\\*\\Microsoft.ListSync.db or account-specific ListSync paths"
+    ],
+    "description": "Review SharePoint library metadata. Presence cannot establish download or upload.",
+    "parser": "OneDriveExplorer",
+    "kape_targets": [
+      "OneDrive_Metadata"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      57
+    ]
+  },
+  {
+    "name": "DRIVER hive (DRIVERS)",
+    "category": "Registry",
+    "locations": [
+      "%SystemRoot%\\System32\\config\\DRIVERS"
+    ],
+    "description": "Review driver inventory with service entries and load events.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesOther"
+    ],
+    "kape_modules": [
+      "KapeResearch_Registry_DRIVERS_JSON"
+    ],
+    "references": [],
+    "tiles": [
+      58
+    ]
+  },
+  {
+    "name": "Office MRU",
+    "category": "Registry",
+    "locations": [
+      "NTUSER.DAT\\Software\\Microsoft\\Office\\<version>\\<app>\\File MRU and User MRU"
+    ],
+    "description": "Associate document paths with the Office user and application.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesUser"
+    ],
+    "kape_modules": [
+      "RECmd_UserActivity"
+    ],
+    "references": [],
+    "tiles": [
+      59
+    ]
+  },
+  {
+    "name": "LogonUI",
+    "category": "Registry",
+    "locations": [
+      "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Authentication\\LogonUI"
+    ],
+    "description": "Compare last displayed user with actual logon sessions.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesSystem"
+    ],
+    "kape_modules": [
+      "RECmd_DFIRBatch"
+    ],
+    "references": [],
+    "tiles": [
+      60
+    ]
+  },
+  {
+    "name": "EVT / EVTX files",
+    "category": "Event logs",
+    "locations": [
+      "%SystemRoot%\\System32\\winevt\\Logs and legacy System32\\config\\*.evt"
+    ],
+    "description": "Inventory channels, retention and event gaps. Inspect the specific event records before attribution.",
+    "parser": "EvtxECmd / legacy Event Viewer",
+    "kape_targets": [
+      "EventLogs"
+    ],
+    "kape_modules": [
+      "EvtxECmd"
+    ],
+    "references": [],
+    "tiles": [
+      61
+    ]
+  },
+  {
+    "name": "ETW traces (.etl)",
+    "category": "Files & logs",
+    "locations": [
+      "%SystemRoot%\\System32\\LogFiles and provider-specific trace paths"
+    ],
+    "description": "Interpret only providers captured during the relevant interval.",
+    "parser": "Windows Performance Analyzer",
+    "kape_targets": [
+      "EventTraceLogs"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      63
+    ]
+  },
+  {
+    "name": "AppCompatCache (ShimCache)",
+    "category": "Registry",
+    "locations": [
+      "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\AppCompatCache"
+    ],
+    "description": "Cache entries can demonstrate file presence. Execution inference depends on OS and record flags.",
+    "parser": "AppCompatCacheParser",
+    "kape_targets": [
+      "RegistryHivesSystem"
+    ],
+    "kape_modules": [
+      "AppCompatCacheParser"
+    ],
+    "references": [],
+    "tiles": [
+      65
+    ]
+  },
+  {
+    "name": "SUM (UAL)",
+    "category": "Databases",
+    "locations": [
+      "%SystemRoot%\\System32\\LogFiles\\Sum\\*.mdb"
+    ],
+    "description": "Windows Server role access aggregates can support user and source correlation.",
+    "parser": "SumECmd",
+    "kape_targets": [
+      "SUM"
+    ],
+    "kape_modules": [
+      "SumECmd"
+    ],
+    "references": [],
+    "tiles": [
+      67
+    ]
+  },
+  {
+    "name": "UpdateStore.db",
+    "category": "Databases",
+    "locations": [
+      "%ProgramData%\\USOPrivate\\UpdateStore\\UpdateStore.db"
+    ],
+    "description": "Check update history against approved servicing and downgrade evidence. Confirm the location on this build.",
+    "parser": "SQLite viewer after format check",
+    "kape_targets": [],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      69
+    ]
+  },
+  {
+    "name": "COMPONENTS hive",
+    "category": "Registry",
+    "locations": [
+      "%SystemRoot%\\System32\\config\\COMPONENTS"
+    ],
+    "description": "Compare servicing state and component changes with update history.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesOther"
+    ],
+    "kape_modules": [
+      "KapeResearch_Registry_COMPONENTS_JSON"
+    ],
+    "references": [],
+    "tiles": [
+      70
+    ]
+  },
+  {
+    "name": "Other relevant registry keys",
+    "category": "Registry",
+    "locations": [
+      "Case-defined HKCU and HKLM paths"
+    ],
+    "description": "Define keys from observed activity and compare snapshots. A key does not record reads.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesUser",
+      "RegistryHivesSystem"
+    ],
+    "kape_modules": [
+      "RECmd_DFIRBatch"
+    ],
+    "references": [],
+    "tiles": [
+      72
+    ]
+  },
+  {
+    "name": "AV log files",
+    "category": "Files & logs",
+    "locations": [
+      "Product-specific ProgramData logs"
+    ],
+    "description": "Choose only the installed product. Review detections and policy changes separately.",
+    "parser": "Vendor parser / text review",
+    "kape_targets": [
+      "WindowsDefender",
+      "Sophos",
+      "SentinelOne"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      74
+    ]
+  },
+  {
+    "name": "DNS client and server logs",
+    "category": "Event logs",
+    "locations": [
+      "DNS-Client/Operational and DNS Server logs"
+    ],
+    "description": "Correlate repeated unusual queries with the initiating process and DNS responses.",
+    "parser": "EvtxECmd",
+    "kape_targets": [
+      "EventLogs",
+      "WindowsServerDNSAndDHCP"
+    ],
+    "kape_modules": [
+      "EvtxECmd"
+    ],
+    "references": [],
+    "tiles": [
+      75
+    ]
+  },
+  {
+    "name": "Amcache.hve",
+    "category": "Registry",
+    "locations": [
+      "%SystemRoot%\\appcompat\\Programs\\Amcache.hve"
+    ],
+    "description": "Use inventory paths and partial file hashes. Presence alone cannot establish execution.",
+    "parser": "AmcacheParser",
+    "kape_targets": [
+      "Amcache"
+    ],
+    "kape_modules": [
+      "AmcacheParser"
+    ],
+    "references": [],
+    "tiles": [
+      78
+    ]
+  },
+  {
+    "name": "Recall database ukg.db",
+    "category": "Databases",
+    "locations": [
+      "%LOCALAPPDATA%\\CoreAIPlatform.00\\UKP\\*\\ukg.db"
+    ],
+    "description": "Only available on enabled systems. Respect encryption and privacy. Ordinary snapshots do not show adversary capture.",
+    "parser": "Authorized Recall review / SQLite if readable",
+    "kape_targets": [
+      "WindowsCopilotRecall"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      79
+    ]
+  },
+  {
+    "name": "IconCache.db",
+    "category": "Databases",
+    "locations": [
+      "%LOCALAPPDATA%\\IconCache.db or %LOCALAPPDATA%\\Microsoft\\Windows\\Explorer\\iconcache*.db"
+    ],
+    "description": "Icons can be cached from browsing alone.",
+    "parser": "IconCacheViewer",
+    "kape_targets": [
+      "IconCacheDB"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      80
+    ]
+  },
+  {
+    "name": "Windows notification database",
+    "category": "Databases",
+    "locations": [
+      "%LOCALAPPDATA%\\Microsoft\\Windows\\Notifications\\wpndatabase.db"
+    ],
+    "description": "Compare toast content and app IDs to messages. Delivery is not a click.",
+    "parser": "SQLite read-only viewer",
+    "kape_targets": [
+      "WindowsNotificationsDB"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      81
+    ]
+  },
+  {
+    "name": "Syscache.hve",
+    "category": "Registry",
+    "locations": [
+      "System Volume Information\\Syscache.hve"
+    ],
+    "description": "Legacy cache records may help identify a file. Match NTFS references separately.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "Syscache"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      82
+    ]
+  },
+  {
+    "name": "SOFTWARE hive",
+    "category": "Registry",
+    "locations": [
+      "%SystemRoot%\\System32\\config\\SOFTWARE"
+    ],
+    "description": "Inspect policy, autorun and registration keys. Confirm changes with transaction logs.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesSystem"
+    ],
+    "kape_modules": [
+      "RECmd_DFIRBatch"
+    ],
+    "references": [],
+    "tiles": [
+      83
+    ]
+  },
+  {
+    "name": "ApplicationAssociationToasts",
+    "category": "Registry",
+    "locations": [
+      "NTUSER.DAT\\Software\\Microsoft\\Windows\\CurrentVersion\\ApplicationAssociationToasts"
+    ],
+    "description": "Compare association notifications with actual class handlers.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesUser"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      84
+    ]
+  },
+  {
+    "name": "Chat and call history",
+    "category": "Files & logs",
+    "locations": [
+      "Teams or Zoom user profiles"
+    ],
+    "description": "Check messages, attachments and calls. Local history may be incomplete.",
+    "parser": "SQLite / LevelDB viewer and vendor log review",
+    "kape_targets": [
+      "MicrosoftTeams",
+      "Zoom"
+    ],
+    "kape_modules": [
+      "TeamsParser"
+    ],
+    "references": [],
+    "tiles": [
+      86
+    ]
+  },
+  {
+    "name": "RecentFileCache.bcf",
+    "category": "Files & logs",
+    "locations": [
+      "%SystemRoot%\\AppCompat\\Programs\\RecentFileCache.bcf"
+    ],
+    "description": "Legacy application compatibility inventory can preserve paths without execution proof.",
+    "parser": "RecentFileCacheParser",
+    "kape_targets": [
+      "RecentFileCache"
+    ],
+    "kape_modules": [
+      "RecentFileCacheParser"
+    ],
+    "references": [],
+    "tiles": [
+      87
+    ]
+  },
+  {
+    "name": "MUICache",
+    "category": "Registry",
+    "locations": [
+      "UsrClass.dat\\Local Settings\\Software\\Microsoft\\Windows\\Shell\\MuiCache"
+    ],
+    "description": "Review cached display names alongside independent execution data.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesUser"
+    ],
+    "kape_modules": [
+      "RECmd_UserActivity"
+    ],
+    "references": [],
+    "tiles": [
+      88
+    ]
+  },
+  {
+    "name": "RecentApps",
+    "category": "Registry",
+    "locations": [
+      "NTUSER.DAT\\Software\\Microsoft\\Windows\\CurrentVersion\\Search\\RecentApps"
+    ],
+    "description": "Check build-specific recent application entries and timestamps.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesUser"
+    ],
+    "kape_modules": [
+      "RECmd_UserActivity"
+    ],
+    "references": [],
+    "tiles": [
+      90
+    ]
+  },
+  {
+    "name": "ActivitiesCache.db",
+    "category": "Databases",
+    "locations": [
+      "%LOCALAPPDATA%\\ConnectedDevicesPlatform\\*\\ActivitiesCache.db"
+    ],
+    "description": "Review device origin and activity details. Some records may be synced.",
+    "parser": "SQLite read-only viewer",
+    "kape_targets": [
+      "WindowsTimeline"
+    ],
+    "kape_modules": [
+      "WxTCmd"
+    ],
+    "references": [],
+    "tiles": [
+      91
+    ]
+  },
+  {
+    "name": "Application compatibility database (SDB)",
+    "category": "Databases",
+    "locations": [
+      "%SystemRoot%\\AppPatch\\Custom\\*.sdb"
+    ],
+    "description": "Inspect matching rules and registry installation records before attributing a shim.",
+    "parser": "Compatibility Administrator",
+    "kape_targets": [
+      "SDB"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      92
+    ]
+  },
+  {
+    "name": "ThumbCache",
+    "category": "Databases",
+    "locations": [
+      "%LOCALAPPDATA%\\Microsoft\\Windows\\Explorer\\thumbcache*.db"
+    ],
+    "description": "Reconcile previews with the search index. Generation can be automatic.",
+    "parser": "Thumbcache Viewer",
+    "kape_targets": [
+      "ThumbCache"
+    ],
+    "kape_modules": [
+      "ThumbCacheViewer"
+    ],
+    "references": [],
+    "tiles": [
+      93
+    ]
+  },
+  {
+    "name": "Registry transaction files",
+    "category": "Registry",
+    "locations": [
+      "Adjacent .LOG1 and .LOG2 for system and user hives"
+    ],
+    "description": "Keep matching logs together and compare recovered data with original hive records.",
+    "parser": "Registry Explorer on working copies",
+    "kape_targets": [
+      "RegistryHivesSystem",
+      "RegistryHivesUser",
+      "RegistryHivesOther"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      94
+    ]
+  },
+  {
+    "name": "SYSTEM hive",
+    "category": "Registry",
+    "locations": [
+      "%SystemRoot%\\System32\\config\\SYSTEM"
+    ],
+    "description": "Resolve Select\\Current for the relevant control set. Sensitive hive.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesSystem"
+    ],
+    "kape_modules": [
+      "RECmd_DFIRBatch"
+    ],
+    "references": [],
+    "tiles": [
+      95
+    ]
+  },
+  {
+    "name": "FileExts",
+    "category": "Registry",
+    "locations": [
+      "NTUSER.DAT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FileExts"
+    ],
+    "description": "Compare UserChoice and OpenWith records against registered commands.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesUser"
+    ],
+    "kape_modules": [
+      "RECmd_DFIRBatch"
+    ],
+    "references": [],
+    "tiles": [
+      96
+    ]
+  },
+  {
+    "name": "RMM / RAT logs",
+    "category": "Files & logs",
+    "locations": [
+      "Vendor directories under ProgramData and user AppData"
+    ],
+    "description": "Select installed agents and match session direction and operator to approved access.",
+    "parser": "Vendor session log review",
+    "kape_targets": [
+      "AnyDesk",
+      "TeamViewerLogs",
+      "ScreenConnect"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      98
+    ]
+  },
+  {
+    "name": "Windows RPC firewall logs",
+    "category": "Event logs",
+    "locations": [
+      "RPC and firewall channels or Security 5156, 5157"
+    ],
+    "description": "Match allowed and denied flows with endpoint and process data. RPC traffic has many uses.",
+    "parser": "EvtxECmd",
+    "kape_targets": [
+      "EventLogs"
+    ],
+    "kape_modules": [
+      "EvtxECmd"
+    ],
+    "references": [],
+    "tiles": [
+      99
+    ]
+  },
+  {
+    "name": "Windows Search index (Windows.edb)",
+    "category": "Databases",
+    "locations": [
+      "%ProgramData%\\Microsoft\\Search\\Data\\Applications\\Windows\\Windows.edb or Windows.db"
+    ],
+    "description": "Look for indexed paths and metadata. Indexing is not user access.",
+    "parser": "Windows Search Index Examiner / SQLite by build",
+    "kape_targets": [
+      "WindowsIndexSearch"
+    ],
+    "kape_modules": [
+      "SIDR_WindowsIndexSearchParser"
+    ],
+    "references": [],
+    "tiles": [
+      103
+    ]
+  },
+  {
+    "name": "EventTranscript.db",
+    "category": "Databases",
+    "locations": [
+      "%ProgramData%\\Microsoft\\Diagnosis\\EventTranscript\\EventTranscript.db"
+    ],
+    "description": "Review retained diagnostic events. Telemetry varies by build and configuration.",
+    "parser": "SQLite read-only viewer",
+    "kape_targets": [
+      "EventTranscriptDB"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      104
+    ]
+  },
+  {
+    "name": "Search history (WordWheelQuery)",
+    "category": "Registry",
+    "locations": [
+      "NTUSER.DAT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\WordWheelQuery"
+    ],
+    "description": "Check Explorer search terms and MRU ordering against access events.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesUser"
+    ],
+    "kape_modules": [
+      "RECmd_UserActivity"
+    ],
+    "references": [],
+    "tiles": [
+      105
+    ]
+  },
+  {
+    "name": "ELAM hive",
+    "category": "Registry",
+    "locations": [
+      "%SystemRoot%\\System32\\config\\ELAM"
+    ],
+    "description": "Compare early-launch antimalware configuration with trusted policy.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesOther"
+    ],
+    "kape_modules": [
+      "KapeResearch_Registry_ELAM_JSON"
+    ],
+    "references": [],
+    "tiles": [
+      106
+    ]
+  },
+  {
+    "name": "SECURITY hive",
+    "category": "Registry",
+    "locations": [
+      "%SystemRoot%\\System32\\config\\SECURITY"
+    ],
+    "description": "Normal presence is expected. Review access telemetry for unusual reads or copies. Sensitive hive.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesSystem"
+    ],
+    "kape_modules": [
+      "KapeResearch_Registry_SECURITY_JSON"
+    ],
+    "references": [],
+    "tiles": [
+      107
+    ]
+  },
+  {
+    "name": "FirstFolder",
+    "category": "Registry",
+    "locations": [
+      "NTUSER.DAT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\FirstFolder"
+    ],
+    "description": "Review build-specific initial dialog folders and correlate navigated paths.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesUser"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      108
+    ]
+  },
+  {
+    "name": "$T transactional metadata",
+    "category": "NTFS",
+    "locations": [
+      "$Extend\\$RmMetadata\\$TxfLog\\$Tops:$T"
+    ],
+    "description": "Assess transaction context where present. This is not a general history of every write.",
+    "parser": "NTFS transaction structure review",
+    "kape_targets": [
+      "$T"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      113
+    ]
+  },
+  {
+    "name": "$I30 directory indexes",
+    "category": "NTFS",
+    "locations": [
+      "NTFS directory $I30 streams"
+    ],
+    "description": "Acquire directory streams or a volume image. Slack may retain older entries.",
+    "parser": "INDXParse / forensic image viewer",
+    "kape_targets": [],
+    "kape_modules": [
+      "MFTECmd_$I30"
+    ],
+    "references": [],
+    "tiles": [
+      114
+    ]
+  },
+  {
+    "name": "Pagefile",
+    "category": "Memory",
+    "locations": [
+      "%SystemDrive%\\pagefile.sys or configured volumes"
+    ],
+    "description": "Fragments may be stale and lack process context. Check alternate pagefile volumes.",
+    "parser": "Strings / forensic carving",
+    "kape_targets": [
+      "MemoryFiles"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      116
+    ]
+  },
+  {
+    "name": "Hiberfile",
+    "category": "Memory",
+    "locations": [
+      "%SystemDrive%\\hiberfil.sys"
+    ],
+    "description": "Check capture time and fast startup mode. Contents can be kernel-only.",
+    "parser": "Build-compatible hibernation viewer",
+    "kape_targets": [
+      "MemoryFiles"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      117
+    ]
+  },
+  {
+    "name": "DEFAULT hive",
+    "category": "Registry",
+    "locations": [
+      "%SystemRoot%\\System32\\config\\DEFAULT"
+    ],
+    "description": "Check system logon desktop settings. This is not the default user template.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesUser"
+    ],
+    "kape_modules": [
+      "KapeResearch_Registry_DEFAULT_JSON"
+    ],
+    "references": [],
+    "tiles": [
+      118
+    ]
+  },
+  {
+    "name": "NTUSER.DAT",
+    "category": "Registry",
+    "locations": [
+      "%USERPROFILE%\\NTUSER.DAT"
+    ],
+    "description": "Identify profile SID and preserve transaction logs for per-user settings.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesUser"
+    ],
+    "kape_modules": [
+      "RECmd_DFIRBatch"
+    ],
+    "references": [],
+    "tiles": [
+      119
+    ]
+  },
+  {
+    "name": "App Paths",
+    "category": "Registry",
+    "locations": [
+      "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths in HKLM or HKCU"
+    ],
+    "description": "Check redirected executable paths and resolve target provenance.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesUser",
+      "RegistryHivesSystem"
+    ],
+    "kape_modules": [
+      "RECmd_DFIRBatch"
+    ],
+    "references": [],
+    "tiles": [
+      120
+    ]
+  },
+  {
+    "name": "WMI consumer created",
+    "category": "Event logs",
+    "locations": [
+      "Sysmon/Operational 19–21 or WMI-Activity/Operational 5861"
+    ],
+    "description": "Verify matching filter, consumer and binding. A consumer alone can be inactive.",
+    "parser": "EvtxECmd",
+    "kape_targets": [
+      "EventLogs"
+    ],
+    "kape_modules": [
+      "EvtxECmd"
+    ],
+    "references": [],
+    "tiles": [
+      121
+    ]
+  },
+  {
+    "name": "Microsoft-Windows-Shell-Core/Operational",
+    "category": "Event logs",
+    "locations": [
+      "Microsoft-Windows-Shell-Core/Operational"
+    ],
+    "description": "Inspect available shell startup and application events in the relevant session.",
+    "parser": "EvtxECmd",
+    "kape_targets": [
+      "EventLogs"
+    ],
+    "kape_modules": [
+      "EvtxECmd"
+    ],
+    "references": [],
+    "tiles": [
+      123
+    ]
+  },
+  {
+    "name": "$SDS security descriptors",
+    "category": "NTFS",
+    "locations": [
+      "$Secure:$SDS"
+    ],
+    "description": "Join security IDs to file records and compare permissions to known-good values.",
+    "parser": "NTFS security descriptor viewer",
+    "kape_targets": [
+      "$SDS"
+    ],
+    "kape_modules": [
+      "MFTECmd_$SDS"
+    ],
+    "references": [],
+    "tiles": [
+      125
+    ]
+  },
+  {
+    "name": "$Boot",
+    "category": "NTFS",
+    "locations": [
+      "NTFS volume boot record"
+    ],
+    "description": "Compare primary and backup sectors with known-good geometry. Acquire EFI and disk sectors separately.",
+    "parser": "Boot sector / NTFS viewer",
+    "kape_targets": [
+      "$Boot"
+    ],
+    "kape_modules": [
+      "MFTECmd_$Boot"
+    ],
+    "references": [],
+    "tiles": [
+      126
+    ]
+  },
+  {
+    "name": "WER dumps",
+    "category": "Memory",
+    "locations": [
+      "%ProgramData%\\Microsoft\\Windows\\WER and %LOCALAPPDATA%\\Microsoft\\Windows\\WER"
+    ],
+    "description": "Identify faulting application and dump type. Reports may lack dump payloads.",
+    "parser": "WinDbg / Report.wer review",
+    "kape_targets": [
+      "WER"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      127
+    ]
+  },
+  {
+    "name": "Swapfile",
+    "category": "Memory",
+    "locations": [
+      "%SystemDrive%\\swapfile.sys"
+    ],
+    "description": "Suspended application fragments may have limited context. Protect sensitive content.",
+    "parser": "Strings / forensic carving",
+    "kape_targets": [
+      "MemoryFiles"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      128
+    ]
+  },
+  {
+    "name": "Minidump files",
+    "category": "Memory",
+    "locations": [
+      "%SystemRoot%\\Minidump\\*.dmp"
+    ],
+    "description": "Inspect faulting driver or process. A crash alone is inconclusive.",
+    "parser": "WinDbg",
+    "kape_targets": [
+      "MemoryFiles"
+    ],
+    "kape_modules": [],
+    "references": [],
+    "tiles": [
+      129
+    ]
+  },
+  {
+    "name": "userdiff hive",
+    "category": "Registry",
+    "locations": [
+      "%SystemRoot%\\System32\\config\\userdiff"
+    ],
+    "description": "Check legacy or upgrade context before interpreting hive differences.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesOther"
+    ],
+    "kape_modules": [
+      "KapeResearch_Registry_userdiff_JSON"
+    ],
+    "references": [],
+    "tiles": [
+      130
+    ]
+  },
+  {
+    "name": "UsrClass.dat",
+    "category": "Registry",
+    "locations": [
+      "%LOCALAPPDATA%\\Microsoft\\Windows\\UsrClass.dat"
+    ],
+    "description": "Review per-user class registrations, shell history and associated handlers.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesUser"
+    ],
+    "kape_modules": [
+      "RECmd_DFIRBatch"
+    ],
+    "references": [],
+    "tiles": [
+      131
+    ]
+  },
+  {
+    "name": "Uninstall",
+    "category": "Registry",
+    "locations": [
+      "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall in HKLM or HKCU"
+    ],
+    "description": "Check 32-bit and 64-bit views for installed products. Inventory does not establish discovery activity.",
+    "parser": "Registry Explorer",
+    "kape_targets": [
+      "RegistryHivesSystem",
+      "RegistryHivesUser"
+    ],
+    "kape_modules": [
+      "RECmd_InstalledSoftware"
+    ],
+    "references": [],
+    "tiles": [
+      132
+    ]
+  }
+]

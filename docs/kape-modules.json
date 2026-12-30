@@ -1,0 +1,227 @@
+{
+  "AmcacheParser": {
+    "path": "Modules/EZTools/AmcacheParser.mkape",
+    "exe": "AmcacheParser.exe",
+    "info": "Amcache.hve application inventory."
+  },
+  "AppCompatCacheParser": {
+    "path": "Modules/EZTools/AppCompatCacheParser.mkape",
+    "exe": "AppCompatCacheParser.exe",
+    "info": "ShimCache in the SYSTEM hive."
+  },
+  "BMC-Tools_RDPBitmapCacheParser": {
+    "path": "Modules/Apps/GitHub/BMC-Tools_RDPBitmapCacheParser.mkape",
+    "exe": "bmc-tools.exe",
+    "info": "RDP bitmap cache .bmc and Cache*.bin files."
+  },
+  "BitsParser": {
+    "path": "Modules/Apps/GitHub/BitsParser.mkape",
+    "exe": "BitsParser.exe",
+    "info": "Expects C\\ProgramData\\Microsoft\\Network\\Downloader\\qmgr.db below the source directory."
+  },
+  "BrowserParser": {
+    "path": "Modules/Apps/GitHub/BrowserParser.mkape",
+    "exe": "browserparser.exe",
+    "info": "Check supported browsers and profile layout."
+  },
+  "EvtxECmd": {
+    "path": "Modules/EZTools/EvtxECmd/EvtxECmd.mkape",
+    "exe": "EvtxECmd.exe",
+    "info": "EVTX records only. Check channel retention and available event maps."
+  },
+  "EvtxECmd_RDP": {
+    "path": "Modules/EZTools/EvtxECmd/EvtxECmd_RDP.mkape",
+    "exe": "EvtxECmd.exe",
+    "info": "Filtered RDP event IDs. Use the full EVTX parse for broader coverage."
+  },
+  "JLECmd": {
+    "path": "Modules/EZTools/JLECmd.mkape",
+    "exe": "JLECmd.exe",
+    "info": "Jump Lists, including RDP destination history."
+  },
+  "KapeResearch_Registry_COMPONENTS_JSON": {
+    "path": "Modules/KapeResearch/KapeResearch_Registry_COMPONENTS_JSON.mkape",
+    "exe": "RECmd.exe",
+    "info": "COMPONENTS hive JSON export for manual key review."
+  },
+  "KapeResearch_Registry_DEFAULT_JSON": {
+    "path": "Modules/KapeResearch/KapeResearch_Registry_DEFAULT_JSON.mkape",
+    "exe": "RECmd.exe",
+    "info": "DEFAULT hive JSON export for manual key review."
+  },
+  "KapeResearch_Registry_DRIVERS_JSON": {
+    "path": "Modules/KapeResearch/KapeResearch_Registry_DRIVERS_JSON.mkape",
+    "exe": "RECmd.exe",
+    "info": "DRIVERS hive JSON export for manual key review."
+  },
+  "KapeResearch_Registry_ELAM_JSON": {
+    "path": "Modules/KapeResearch/KapeResearch_Registry_ELAM_JSON.mkape",
+    "exe": "RECmd.exe",
+    "info": "ELAM hive JSON export for manual key review."
+  },
+  "KapeResearch_Registry_SECURITY_JSON": {
+    "path": "Modules/KapeResearch/KapeResearch_Registry_SECURITY_JSON.mkape",
+    "exe": "RECmd.exe",
+    "info": "SECURITY hive JSON export for manual key review."
+  },
+  "KapeResearch_Registry_userdiff_JSON": {
+    "path": "Modules/KapeResearch/KapeResearch_Registry_userdiff_JSON.mkape",
+    "exe": "RECmd.exe",
+    "info": "userdiff hive JSON export for manual key review."
+  },
+  "LECmd": {
+    "path": "Modules/EZTools/LECmd.mkape",
+    "exe": "LECmd.exe",
+    "info": "Shortcut files only. Inspect other Startup folder files separately."
+  },
+  "LogParser_ApacheAccessLogs": {
+    "path": "Modules/Apps/LogParser/LogParser_ApacheAccessLogs.mkape",
+    "exe": "LogParser.exe",
+    "info": "Apache access.log in NCSA format only."
+  },
+  "LogParser_DetailedNetworkShareAccess": {
+    "path": "Modules/Apps/LogParser/LogParser_DetailedNetworkShareAccess.mkape",
+    "exe": "LogParser.exe",
+    "info": "Security.evtx event 5145 only."
+  },
+  "LogParser_LogonLogoffEvents": {
+    "path": "Modules/Apps/LogParser/LogParser_LogonLogoffEvents.mkape",
+    "exe": "LogParser.exe",
+    "info": "Selected Security.evtx logon and logoff events."
+  },
+  "MFTECmd_$Boot": {
+    "path": "Modules/EZTools/MFTECmd/MFTECmd_$Boot.mkape",
+    "exe": "MFTECmd.exe",
+    "info": "NTFS $Boot data. Check the module file mask against the collected filename."
+  },
+  "MFTECmd_$I30": {
+    "path": "Modules/EZTools/MFTECmd/MFTECmd_$I30.mkape",
+    "exe": "MFTECmd.exe",
+    "info": "NTFS $I30 data. Check the module file mask against the collected filename."
+  },
+  "MFTECmd_$J": {
+    "path": "Modules/EZTools/MFTECmd/MFTECmd_$J.mkape",
+    "exe": "MFTECmd.exe",
+    "info": "NTFS $J data. Check the module file mask against the collected filename."
+  },
+  "MFTECmd_$LogFile": {
+    "path": "Modules/EZTools/MFTECmd/MFTECmd_$LogFile.mkape",
+    "exe": "MFTECmd.exe",
+    "info": "NTFS $LogFile data. Check the module file mask against the collected filename."
+  },
+  "MFTECmd_$MFT": {
+    "path": "Modules/EZTools/MFTECmd/MFTECmd_$MFT.mkape",
+    "exe": "MFTECmd.exe",
+    "info": "NTFS $MFT data. Check the module file mask against the collected filename."
+  },
+  "MFTECmd_$SDS": {
+    "path": "Modules/EZTools/MFTECmd/MFTECmd_$SDS.mkape",
+    "exe": "MFTECmd.exe",
+    "info": "NTFS $SDS data. Check the module file mask against the collected filename."
+  },
+  "OneDriveExplorer": {
+    "path": "Modules/Apps/GitHub/OneDriveExplorer.mkape",
+    "exe": "OneDriveExplorer.exe",
+    "info": "The pinned definition describes .dat and .previous.dat files. Verify CLI compatibility before using it with other formats."
+  },
+  "PECmd": {
+    "path": "Modules/EZTools/PECmd.mkape",
+    "exe": "PECmd.exe",
+    "info": "Windows Prefetch files."
+  },
+  "PowerShell_ConvertPSHistoryTo-CSV": {
+    "path": "Modules/Apps/GitHub/PowerShell_ConvertPSHistoryTo-CSV.mkape",
+    "exe": "powershell.exe",
+    "info": "ConsoleHost_history.txt files. Requires the companion PowerShell script."
+  },
+  "PowerShell_ConvertWindowsDefenderMPLogTo-CSV": {
+    "path": "Modules/Apps/GitHub/PowerShell_ConvertWindowsDefenderMPLogTo-CSV.mkape",
+    "exe": "powershell.exe",
+    "info": "Defender MPLog-*.log files. Requires the companion PowerShell script."
+  },
+  "PowerShell_PCAParser": {
+    "path": "Modules/Apps/GitHub/PowerShell_PCAParser.mkape",
+    "exe": "powershell.exe",
+    "info": "Windows 11 PCA records. Requires the companion PowerShell script."
+  },
+  "PowerShell_ParseScheduledTasks": {
+    "path": "Modules/Windows/PowerShell_ParseScheduledTasks.mkape",
+    "exe": "powershell.exe",
+    "info": "Scope the source directory to collected task XML files."
+  },
+  "RBCmd": {
+    "path": "Modules/EZTools/RBCmd.mkape",
+    "exe": "RBCmd.exe",
+    "info": "Recycle Bin metadata. Review recovered content separately."
+  },
+  "RECmd_DFIRBatch": {
+    "path": "Modules/EZTools/RECmd/RECmd_DFIRBatch.mkape",
+    "exe": "RECmd.exe",
+    "info": "General registry triage. Check batch coverage and inspect missing keys manually."
+  },
+  "RECmd_InstalledSoftware": {
+    "path": "Modules/EZTools/RECmd/RECmd_InstalledSoftware.mkape",
+    "exe": "RECmd.exe",
+    "info": "Installed software batch for registry inventories."
+  },
+  "RECmd_RegistryASEPs": {
+    "path": "Modules/EZTools/RECmd/RECmd_RegistryASEPs.mkape",
+    "exe": "RECmd.exe",
+    "info": "Review autoruns with the RegistryASEPs batch."
+  },
+  "RECmd_SystemASEPs": {
+    "path": "Modules/EZTools/RECmd/RECmd_SystemASEPs.mkape",
+    "exe": "RECmd.exe",
+    "info": "SYSTEM autostart entries. Verify service paths in the hive."
+  },
+  "RECmd_UserActivity": {
+    "path": "Modules/EZTools/RECmd/RECmd_UserActivity.mkape",
+    "exe": "RECmd.exe",
+    "info": "User activity batch. Confirm the specific key is included in your installed batch."
+  },
+  "RecentFileCacheParser": {
+    "path": "Modules/EZTools/RecentFileCacheParser.mkape",
+    "exe": "RecentFileCacheParser.exe",
+    "info": "Legacy RecentFileCache.bcf files."
+  },
+  "SBECmd": {
+    "path": "Modules/EZTools/SBECmd.mkape",
+    "exe": "SBECmd.exe",
+    "info": "ShellBag entries in collected user hives."
+  },
+  "SIDR_WindowsIndexSearchParser": {
+    "path": "Modules/Apps/GitHub/SIDR_WindowsIndexSearchParser.mkape",
+    "exe": "sidr.exe",
+    "info": "Windows Search index. Check OS and database format."
+  },
+  "SrumECmd": {
+    "path": "Modules/EZTools/SrumECmd.mkape",
+    "exe": "SrumECmd.exe",
+    "info": "SRUM database. Preserve the SOFTWARE hive and ESE logs with it."
+  },
+  "SumECmd": {
+    "path": "Modules/EZTools/SumECmd.mkape",
+    "exe": "SumECmd.exe",
+    "info": "User Access Logging database directory."
+  },
+  "TeamsParser": {
+    "path": "Modules/Apps/GitHub/TeamsParser.mkape",
+    "exe": "TeamsParser/ms_teams_parser.exe",
+    "info": "Supported Teams IndexedDB data only. Check the required profile path."
+  },
+  "ThumbCacheViewer": {
+    "path": "Modules/Apps/GitHub/ThumbCacheViewer.mkape",
+    "exe": "thumbcache_viewer_cmd.exe",
+    "info": "Thumbnail cache databases."
+  },
+  "WMI-Parser": {
+    "path": "Modules/Apps/GitHub/WMI-Parser.mkape",
+    "exe": "wmi-parser.exe",
+    "info": "OBJECTS.DATA persistence analysis."
+  },
+  "WxTCmd": {
+    "path": "Modules/EZTools/WxTCmd.mkape",
+    "exe": "WxTCmd.exe",
+    "info": "ActivitiesCache.db timeline records."
+  }
+}

@@ -9,13 +9,17 @@ let storedSelection=new Set(),custom=[],chosen=new Set(),mode='matrix',focusKey=
 function notify(msg){$('notice').hidden=false;$('notice').textContent=msg;clearTimeout(timeout);timeout=setTimeout(()=>$('notice').hidden=true,4500)}
 try{
  let saved=JSON.parse(localStorage.getItem(key)||'{}')
- if(saved.rows?.length)custom=validate(saved.rows).rows
+ if(saved.artifactEdits?.length){
+  edits=validateArts(saved.artifactEdits)
+  base.splice(0,base.length,...catalogFor(edits))
+ }
+ if(saved.rows?.length)custom=validate(saved.rows,[],true).rows
  storedSelection=new Set((saved.ids||[]).filter(id=>knownIds.has(id)))
  projectSelection()
 }catch{notify('Could not restore local data. Check browser storage.')}
 let {artifacts,links}=model(custom)
 function save(rows=custom){
- localStorage.setItem(key,JSON.stringify({rows,ids:[...storedSelection]}))
+ localStorage.setItem(key,JSON.stringify({rows,ids:[...storedSelection],artifactEdits:edits}))
  custom=rows
  ;({artifacts,links}=model(custom))
 }
@@ -33,7 +37,7 @@ function matches(){
  const found=new Set(shown.map(l=>l.id))
  visible=ids.filter(id=>found.has(id)||(!mapped.has(id)&&!g&&!r&&!['Mapped','Custom'].includes(c)&&allowed(id)&&tmatch(id)))
  const listed=new Set(shown.map(l=>l.a.i))
- sources=artifacts.filter(a=>listed.has(a.i)).sort((a,b)=>a.name.localeCompare(b.name))
+ sources=artifacts.filter(a=>listed.has(a.i)||(mode==='catalog'&&!Object.keys(a.links).length&&!k&&!r&&(!g||a.g===+g)&&(!c||c==='Unmapped'||(c==='Custom'&&findArtifact(edits,a.name)))&&amatch(a))).sort((a,b)=>a.name.localeCompare(b.name))
 }
 function checkbox(id){return '<input type=checkbox data-pick="'+id+'" aria-label="Collect '+id+'" '+(chosen.has(id)?'checked':'')+'>'}
 function card(id){
@@ -43,13 +47,16 @@ function card(id){
 function render(){
  releaseSummary()
  const m=mode==='matrix',plan=mode==='plan'
- for(const id of ['matrix','catalog','plan'])$(id).className=mode===id?'on':''
+ for(const id of ['matrix','catalog','library','plan'])$(id).className=mode===id?'on':''
  $('total').textContent=chosen.size
+ const managing=mode==='library'
+ $('workbench').hidden=!managing
  $('planner').hidden=!plan
- document.querySelector('.layout').hidden=plan
- document.querySelector('.tools').hidden=plan
+ document.querySelector('.layout').hidden=plan||managing
+ document.querySelector('.tools').hidden=plan||managing
  document.querySelector('h1').textContent=plan?'Collection plan':m?'Windows artifact matrix':'Windows artifact catalog'
  $('exportBtn').textContent=plan?'↓  Plan CSV':'↓  Export layer'
+ if(managing){document.querySelector('h1').textContent='Artifact Manager';return renderLibrary()}
  if(plan)return renderPlan()
  matches()
  $('summary').textContent=sources.length+' artifacts  ·  '+visible.length+' of '+ids.length+' techniques  ·  '+new Set(shown.map(l=>l.id)).size+' mapped  ·  '+shown.length+' links  ·  ATT&CK v'+version
@@ -62,7 +69,7 @@ function render(){
   return !list.length||$('tactic').value!==''&&+$('tactic').value!==i?'':'<div class=col><h3>'+name+' <small>'+list.length+'</small></h3>'+list.map(card).join('')+'</div>'
  }).join(''):sources.map(a=>'<button class=card data-key="a'+a.i+'"><small>'+dot(a)+groups[a.g]+'<b>'+shown.filter(l=>l.a===a).length+'</b></small>'+safe(a.name)+'</button>').join('')
  $('exportBtn').disabled=!visible.length
- if(!board.children.length){board.innerHTML='<p>'+(m?'No matches. Try resetting filters.':'No linked artifacts. Use the matrix to view unmapped techniques.')+'</p>';$('detail').innerHTML='No mapping selected.';return}
+ if(!board.children.length){board.innerHTML='<p>'+(m?'No matches. Try resetting filters.':'No matching artifacts. Try resetting the filters.')+'</p>';$('detail').innerHTML='No mapping selected.';return}
  if(m&&!visible.includes(focusKey)||!m&&!sources.some(a=>'a'+a.i===focusKey))focusKey=board.querySelector('button').dataset.key
  show(focusKey)
 }
@@ -77,15 +84,16 @@ function moduleLinks(names){
   return '<div class=module><a href="'+url+'" target="_blank" rel="noopener">'+safe(name)+' ↗</a><br><span class=muted>'+safe(m.exe)+'</span><br>'+safe(m.info)+'</div>'
  }).join('')
 }
-function meta(l){return '<code>'+safe(l.path)+'</code><div class=meta><strong>KAPE targets · collection</strong><br>'+targets(l.k)+'<br><strong>KAPE modules · processing</strong>'+moduleLinks(l.modules)+'<br><strong>Parser / review</strong><br>'+safe(l.parser)+'</div>'}
+function meta(l){return artLocations(l)+'<div class=meta><strong>KAPE targets · collection</strong><br>'+targets(l.k)+'<br><strong>KAPE modules · processing</strong>'+moduleLinks(l.modules)+'<br><strong>Parser / review</strong><br>'+safe(l.parser)+artRefs(l.a||l)+'</div>'}
 function show(key){
  focusKey=key
  const m=has(tech,key),a=m?null:artifacts[+key.slice(1)],x=m?tech[key]:a
  const list=shown.filter(l=>m?l.id===key:l.a===a).sort((a,b)=>b.score-a.score)
  board.querySelectorAll('.card').forEach(b=>b.classList.toggle('selected',b.dataset.key===key))
  $('detail').innerHTML='<div class=row><span class=label>'+(m?key:dot(a)+' '+groups[a.g])+'</span>'+(m?'<a target="_blank" rel="noopener" href="https://attack.mitre.org/versions/v'+version.split('.')[0]+'/techniques/'+key.replace('.','/')+'/">ATT&CK ↗</a>':a.tiles.length?'<span class=muted>Mind map · row '+Math.ceil(a.tiles[0]/12)+' / col '+((a.tiles[0]-1)%12+1)+'</span>':'')+'</div><h2>'+safe(x.name)+'</h2>'+(m?'<p>'+x.t.map(i=>tactics[i]).join(' · ')+'</p><p>'+safe(x.tip)+'</p>':meta({...a,modules:[...new Set(list.flatMap(l=>l.modules))]})+'<p>'+safe(a.note)+'</p>')+
- '<div class=actions>'+(m?'<button class=primary data-toggle="'+key+'">'+(chosen.has(key)?'Remove from plan':'+ Add to plan')+'</button>':'')+'<button data-add="'+key+'">+ Mapping</button></div><h3>'+(m?'Related artifacts':'Related techniques')+' ('+list.length+')</h3>'+
- (list.length?list.map(l=>'<button class=link data-key="'+(m?'a'+l.a.i:l.id)+'">'+(m?dot(l.a):'')+'<span>'+safe(m?l.a.name:tech[l.id].name)+'<small>'+safe(m?groups[l.a.g]:l.id)+(l.sourceId!==l.id?' · from '+l.sourceId:'')+(l.custom?' · custom':'')+'</small></span>'+badge(l.score)+'</button>'+(l.custom||l.modules.join(';')!==l.a.modules.join(';')?'<details><summary>Mapping guidance</summary>'+meta(l)+'<p>'+safe(l.note)+'</p>'+(l.custom?'<button class=small data-edit="'+custom.findIndex(r=>pair(r.technique_id,r.artifact)===pair(l.sourceId,l.a.name))+'">Edit mapping</button>':'')+'</details>':'')).join(''):'<p>No artifact mapped yet. Add a mapping or include this gap in your plan.</p>')
+ '<div class=actions>'+(!m?'<button class=primary id=editSource>Edit artifact</button>':'')+(m?'<button class=primary data-toggle="'+key+'">'+(chosen.has(key)?'Remove from plan':'+ Add to plan')+'</button>':'')+'<button data-add="'+key+'">+ Mapping</button></div><h3>'+(m?'Related artifacts':'Related techniques')+' ('+list.length+')</h3>'+
+ (list.length?list.map(l=>'<button class=link data-key="'+(m?'a'+l.a.i:l.id)+'">'+(m?dot(l.a):'')+'<span>'+safe(m?l.a.name:tech[l.id].name)+'<small>'+safe(m?groups[l.a.g]:l.id)+(l.sourceId!==l.id?' · from '+l.sourceId:'')+(l.custom?' · custom':'')+'</small></span>'+badge(l.score)+'</button>'+(l.custom||l.modules.join(';')!==l.a.modules.join(';')?'<details><summary>Mapping guidance</summary>'+meta(l)+'<p>'+safe(l.note)+'</p>'+(l.custom?'<button class=small data-edit="'+custom.findIndex(r=>pair(r.technique_id,r.artifact)===pair(l.sourceId,l.a.name))+'">Edit mapping</button>':'')+'</details>':'')).join(''):m?'<p>No artifact mapped yet. Add a mapping or include this gap in your plan.</p>':'<p>No technique assigned in this release. Use + Mapping when ready.</p>')
+ if(!m)$('editSource').onclick=()=>editArtifact(a)
  $('detail').scrollTop=0
 }
 function toggle(id){
@@ -102,7 +110,7 @@ function toggle(id){
  }
 }
 function refresh(){render();board.scrollTo(0,0)}
-for(let id of ['matrix','catalog','plan'])$(id).onclick=()=>{mode=id;refresh()}
+for(let id of ['matrix','catalog','library','plan'])$(id).onclick=()=>{mode=id;refresh()}
 const filters=['q','group','tactic','coverage','rating']
 $('reset').onclick=()=>{filters.forEach(id=>$(id).value='');focusKey='T1059.001';refresh()}
 for(let id of filters)$(id).oninput=refresh
@@ -133,6 +141,7 @@ function renderPlan(){
  if($('targetFile'))$('targetFile').onclick=()=>download('KAPE-candidates.txt',ks.join('\r\n'),'text/plain')
 }
 $('exportBtn').onclick=()=>{
+ if(mode==='library')return exportArtifacts(false)
  if(mode!=='plan')return download('Windows-DFIR-v'+version+'-layer.json',JSON.stringify(layer(visible,shown,$('tactic').value),null,2),'application/json')
  const {list,missing}=recommend(chosen,links)
  const rows=list.flatMap((l,i)=>l.items.map(x=>({...asRow(x),priority:i+1,technique:tech[x.id].name,collection:x.k==='-'?'Manual':'Review targets'})))
@@ -146,7 +155,7 @@ function dialog(title,html){
 }
 $('close').onclick=()=>modal.close()
 const info='<p>'+badge(3)+' A matching record can document the core action, such as registering a scheduled task.</p><p>'+badge(2)+' Relevant activity or configuration needs corroborating evidence to show the behavior.</p><p>'+badge(1)+' A clue to presence, timing or opportunity. Look for independent evidence.</p><p>Ratings describe the potential value of a relevant record. They do not measure malicious intent. Parent and sub-technique mappings are independent. Zero means no catalog link, not an absence of possible evidence.</p>'
-$('guide').onclick=()=>dialog('Evidence strength',info+'<p>The catalog includes all 132 mind map tiles, numbered by row and column, and 11 additional sources. The matrix uses active Enterprise ATT&CK v'+version+' techniques tagged Windows. Scores count linked artifacts. Layer exports follow the current filters. Collection plans use all links for your selection.</p>')
+$('guide').onclick=()=>dialog('Evidence strength',info+'<p>The starter catalog includes all 132 mind map tiles and 11 additional sources. The matrix uses active Enterprise ATT&CK v'+version+' techniques tagged Windows. Scores count linked artifacts. Layer exports follow the current filters. Collection plans use all links for your selection.</p>')
 function commit(rows){
  save(rows)
  modal.close();render()
@@ -171,7 +180,7 @@ function editor(key='',index=-1){
  }catch(err){$('message').textContent=err.message;$( 'message').scrollIntoView()}}
 }
 function manager(){
- dialog('Mappings & CSV','<p>Shared catalog · '+sharedRows.length+' mappings from <a href="mappings.json" target="_blank">mappings.json</a>. Custom edits stay in this browser. Select edits below to prepare an updated file for GitHub.</p><div class=actions><button class=primary id=newMap>+ New mapping</button><button id=template>CSV template</button><button id=backup '+(!custom.length?'disabled':'')+'>Export custom</button><button id=allLinks>Active mappings CSV</button></div><details><summary>CSV format and evidence strengths</summary><code>'+fields.join(',')+'</code><p>Use comma-separated UTF-8 with one pair per row. The first three columns are required. For a new artifact include its path on every row. Use semicolons between KAPE target or module names. Leave kape_modules blank to inherit the artifact defaults. Extra columns, repeated pairs and unknown technique IDs are rejected. An existing pair is overridden until you remove the custom row.</p>'+info+'</details><div class=builder><b>Import mappings</b><input type=file id=upload aria-label="CSV file" accept=".csv,text/csv"><div id=preview>Choose a CSV to validate before applying changes.</div></div><h3>Custom mappings ('+custom.length+')</h3><p>Check only the rows you intend to publish. The download includes all shared rows plus your checked changes. Review paths and notes for sensitive information before committing.</p><button class=primary id=proposal disabled>Download mappings.json</button><div id=customList></div>')
+ dialog('Mappings & CSV','<p>Shared catalog · '+sharedRows.length+' mappings from <a href="mappings.json" target="_blank">mappings.json</a>. Use Artifact Manager → Prepare for GitHub when a mapping relies on a new local artifact. Custom edits stay in this browser. Select edits below to prepare an updated file for GitHub.</p><div class=actions><button class=primary id=newMap>+ New mapping</button><button id=template>CSV template</button><button id=backup '+(!custom.length?'disabled':'')+'>Export custom</button><button id=allLinks>Active mappings CSV</button></div><details><summary>CSV format and evidence strengths</summary><code>'+fields.join(',')+'</code><p>Use comma-separated UTF-8 with one pair per row. The first three columns are required. For a new artifact include its path on every row. Use semicolons between KAPE target or module names. Leave kape_modules blank to inherit the artifact defaults. Extra columns, repeated pairs and unknown technique IDs are rejected. An existing pair is overridden until you remove the custom row.</p>'+info+'</details><div class=builder><b>Import mappings</b><input type=file id=upload aria-label="CSV file" accept=".csv,text/csv"><div id=preview>Choose a CSV to validate before applying changes.</div></div><h3>Custom mappings ('+custom.length+')</h3><p>Check only the rows you intend to publish. The download includes all shared rows plus your checked changes. Review paths and notes for sensitive information before committing.</p><button class=primary id=proposal disabled>Download mappings.json</button><div id=customList></div>')
  $('newMap').onclick=()=>editor()
  $('template').onclick=()=>download('Mapping-template.csv',csv([{technique_id:'T1059.001',artifact:'Example PowerShell log',strength:'Supporting',notes:'Example only. Replace this row before import.',path:'PowerShell/Operational',parser:'EvtxECmd',kape_targets:'EventLogs',kape_modules:'EvtxECmd',category:'Event logs'}]))
  $('backup').onclick=()=>download('Custom-mappings.csv',csv(custom))
@@ -182,6 +191,7 @@ function manager(){
  $('proposal').onclick=()=>{
   const rows=selectedRows()
   if(!rows.length)return
+  if(rows.some(r=>!findArtifact(publishedArts,r.artifact)&&!r.path)){$('preview').textContent='This selection requires local artifact records. Use Artifact Manager → Prepare for GitHub to download both files.';return}
   download('mappings.json',JSON.stringify(proposal(rows),null,2)+'\n','application/json')
   $('preview').textContent='Downloaded a proposed catalog. Review its diff against the current docs/mappings.json and commit through GitHub to share it.'
  }

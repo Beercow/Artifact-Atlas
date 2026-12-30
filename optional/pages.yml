@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - run: node --check docs/app.js && node tests/check.cjs && node tests/loader.cjs && node tests/versions.cjs
+      - run: node --check docs/app.js && node tests/check.cjs && node tests/loader.cjs && node tests/versions.cjs && node tests/artifacts.cjs
       - uses: actions/upload-pages-artifact@v4
         with:
           path: docs

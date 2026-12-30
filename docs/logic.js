@@ -10,11 +10,11 @@ const has=(obj,key)=>Object.hasOwn(obj,key)
 const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 let sharedRows=[],sharedIndex=new Map()
 function loadShared(data){
- if(!Array.isArray(data)||!data.length)throw Error('Expected a nonempty array of mapping records.')
+ if(!Array.isArray(data))throw Error('Expected an array of mapping records.')
  for(const [i,row] of data.entries()){
   if(!row||typeof row!=='object'||Array.isArray(row)||Object.entries(row).some(([k,v])=>!fields.includes(k)||typeof v!=='string'))throw Error('Invalid field or value in record '+(i+1))
  }
- const checked=validate(data,[],true).rows
+ const checked=data.length?validate(data,[],true).rows:[]
  sharedRows=checked
  sharedIndex=new Map(checked.map(r=>[pair(r.technique_id,r.artifact),r]))
 }
@@ -22,9 +22,9 @@ function proposal(selected){
  const merged=validate(selected,sharedRows).rows
  return merged.map(row=>Object.fromEntries(Object.entries(row).filter(([,v])=>v!=='')))
 }
-function validate(rows,previous=[],loading=false){
+function validate(rows,previous=[],loading=false,catalog=base){
  const changes=new Map(previous.map(r=>[pair(r.technique_id,r.artifact),r])),seen=new Set()
- const names=new Map(base.map(a=>[norm(a.name),a.name]))
+ const names=new Map(catalog.map(a=>[norm(a.name),a.name]))
  let overwritten=0
  for(const [i,row] of rows.entries()){
   const fail=msg=>{throw Error('Record '+(i+1)+' · '+msg)}
@@ -36,7 +36,7 @@ function validate(rows,previous=[],loading=false){
   const score=strengths.findIndex(v=>norm(v)===norm(r.strength))
   if(score<1)fail('Use Direct, Supporting or Context.')
   r.strength=strengths[score]
-  const existing=findArtifact(base,r.artifact)
+  const existing=findArtifact(catalog,r.artifact)
   r.artifact=names.get(norm(r.artifact))||r.artifact
   names.set(norm(r.artifact),r.artifact)
   if(!existing&&!r.path)fail('Provide a path or channel for a new artifact.')
@@ -86,7 +86,7 @@ function model(custom){
  }
  return {artifacts,links}
 }
-function parseCSV(text){
+function parseCSV(text,columns=fields,required=fields.slice(0,3)){
  text=text.replace(/^\uFEFF/,'')
  let lines=[],row=[],s='',quoted=false,closed=false
  for(let i=0;i<=text.length;i++){
@@ -103,7 +103,7 @@ function parseCSV(text){
  }
  if(quoted)throw Error('Unclosed quoted field.')
  const keys=(lines.shift()||[]).map(norm)
- if(!fields.slice(0,3).every(k=>keys.includes(k))||keys.some(k=>!fields.includes(k))||new Set(keys).size!==keys.length)throw Error('Use the template headers. Required columns are technique_id, artifact and strength.')
+ if(!required.every(k=>keys.includes(k))||keys.some(k=>!columns.includes(k))||new Set(keys).size!==keys.length)throw Error('Use the template headers. Required columns are '+required.join(', '))
  return lines.map((row,i)=>{
   if(row.length!==keys.length)throw Error('Record '+(i+1)+' has the wrong number of columns.')
   return Object.fromEntries(keys.map((k,j)=>[k,row[j]]))

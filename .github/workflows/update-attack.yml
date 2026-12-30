@@ -26,7 +26,7 @@ jobs:
         run: |
           node tests/check.cjs
           node tests/loader.cjs
-          node tests/versions.cjs
+          node tests/versions.cjs && node tests/artifacts.cjs
       - name: Propose updated snapshots for review
         env:
           GH_TOKEN: ${{ github.token }}

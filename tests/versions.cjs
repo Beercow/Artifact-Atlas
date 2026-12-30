@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs')
 const read=path=>fs.readFileSync('docs/'+path,'utf8')
-const source=['data','attack/releases','versions','logic'].map(x=>read(x+'.js')).join(';\n')
+const source=['data','attack/releases','versions','logic','artifacts'].map(x=>read(x+'.js')).join(';\n')+';installCatalog(...'+JSON.stringify(['artifacts','kape-targets','kape-modules'].map(k=>JSON.parse(fs.readFileSync('docs/'+k+'.json','utf8'))))+');'
 const api=new Function(source+';return {RELEASES,versions,activate,loadShared,resolveId,model,layer,differences,validate,proposal,current:()=>({ids,version,tactics,tech})}')()
 const rows=JSON.parse(read('mappings.json'))
 api.loadShared(rows)
