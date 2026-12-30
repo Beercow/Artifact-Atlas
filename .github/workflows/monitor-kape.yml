@@ -1,0 +1,44 @@
+name: Monitor KapeFiles
+on:
+  schedule:
+    - cron: '41 11 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: atlas-kapefiles
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Check upstream file hashes and write the review
+        run: |
+          python3 tests/kape_monitor.py
+          python3 scripts/check_kape.py --write | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+      - name: Open a review pull request when the upstream revision changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          if git diff --quiet -- monitoring/kape-revision.txt; then exit 0; fi
+          sha=$(cat monitoring/kape-revision.txt)
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          branch="atlas/kape-$sha"
+          if ! git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git checkout -b "$branch"
+            git add monitoring/kape-revision.txt monitoring/kape-changes.md
+            git commit -m "Review KapeFiles through $sha"
+            git push origin "$branch"
+          fi
+          if [ "$(gh pr list --base "$BASE" --head "$branch" --state open --json number --jq length)" = 0 ]; then
+            gh pr create --base "$BASE" --head "$branch" --title "Review KapeFiles through $sha" --body "Review monitoring/kape-changes.md in Files changed. Merging advances the review baseline only. Atlas mappings and pinned definitions remain unchanged."
+          fi

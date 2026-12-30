@@ -1,0 +1,50 @@
+name: Check for new Enterprise ATT&CK releases
+on:
+  schedule:
+    - cron: '21 11 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: atlas-attack-update
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Download and compact new Windows snapshots
+        run: python3 scripts/update_attack.py
+      - name: Check snapshots and mappings
+        run: |
+          node tests/check.cjs
+          node tests/loader.cjs
+          node tests/versions.cjs
+      - name: Propose updated snapshots for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add docs/attack
+          if git diff --cached --quiet; then
+            echo "No new release."
+            exit 0
+          fi
+          version=$(python3 -c 'import json;print(json.load(open("docs/attack/versions.json"))[0])')
+          branch="atlas/attack-$version"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            git checkout -b "$branch"
+            git commit -m "Add Enterprise ATT&CK snapshots through v$version"
+            git push origin "$branch"
+          fi
+          if [ "$(gh pr list --base main --head "$branch" --state open --json number --jq length)" = 0 ]; then
+            gh pr create --head "$branch" --base main --title "Review Windows ATT&CK v$version" --body "Review technique counts, new and retired IDs, and mapping translations before merging. Shared mappings are unchanged."
+          fi

@@ -1,0 +1,4496 @@
+{
+ "version": "18.1",
+ "tactics": [
+  "Initial Access",
+  "Execution",
+  "Persistence",
+  "Privilege Escalation",
+  "Defense Evasion",
+  "Credential Access",
+  "Discovery",
+  "Lateral Movement",
+  "Collection",
+  "Command and Control",
+  "Exfiltration",
+  "Impact"
+ ],
+ "slugs": [
+  "initial-access",
+  "execution",
+  "persistence",
+  "privilege-escalation",
+  "defense-evasion",
+  "credential-access",
+  "discovery",
+  "lateral-movement",
+  "collection",
+  "command-and-control",
+  "exfiltration",
+  "impact"
+ ],
+ "techniques": {
+  "T1001": {
+   "name": "Data Obfuscation",
+   "t": [
+    9
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:13.380Z"
+  },
+  "T1001.001": {
+   "name": "Junk Data",
+   "t": [
+    9
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:38.011Z"
+  },
+  "T1001.002": {
+   "name": "Steganography",
+   "t": [
+    9
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:35.060Z"
+  },
+  "T1001.003": {
+   "name": "Protocol or Service Impersonation",
+   "t": [
+    9
+   ],
+   "rev": "2.1",
+   "modified": "2025-10-24T17:49:20.574Z"
+  },
+  "T1003": {
+   "name": "OS Credential Dumping",
+   "t": [
+    5
+   ],
+   "rev": "2.2",
+   "modified": "2025-10-24T17:48:22.201Z"
+  },
+  "T1003.001": {
+   "name": "LSASS Memory",
+   "t": [
+    5
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:48:52.657Z"
+  },
+  "T1003.002": {
+   "name": "Security Account Manager",
+   "t": [
+    5
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:26.545Z"
+  },
+  "T1003.003": {
+   "name": "NTDS",
+   "t": [
+    5
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:34.852Z"
+  },
+  "T1003.004": {
+   "name": "LSA Secrets",
+   "t": [
+    5
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:29.945Z"
+  },
+  "T1003.005": {
+   "name": "Cached Domain Credentials",
+   "t": [
+    5
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:54.919Z"
+  },
+  "T1003.006": {
+   "name": "DCSync",
+   "t": [
+    5
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:36.308Z"
+  },
+  "T1005": {
+   "name": "Data from Local System",
+   "t": [
+    8
+   ],
+   "rev": "1.8",
+   "modified": "2025-10-24T17:48:40.839Z"
+  },
+  "T1006": {
+   "name": "Direct Volume Access",
+   "t": [
+    4
+   ],
+   "rev": "2.3",
+   "modified": "2025-10-24T17:48:23.015Z"
+  },
+  "T1007": {
+   "name": "System Service Discovery",
+   "t": [
+    6
+   ],
+   "rev": "1.6",
+   "modified": "2025-10-24T17:48:36.812Z"
+  },
+  "T1008": {
+   "name": "Fallback Channels",
+   "t": [
+    9
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:35.854Z"
+  },
+  "T1010": {
+   "name": "Application Window Discovery",
+   "t": [
+    6
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:44.488Z"
+  },
+  "T1011": {
+   "name": "Exfiltration Over Other Network Medium",
+   "t": [
+    10
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:47.042Z"
+  },
+  "T1011.001": {
+   "name": "Exfiltration Over Bluetooth",
+   "t": [
+    10
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:51.095Z"
+  },
+  "T1012": {
+   "name": "Query Registry",
+   "t": [
+    6
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:20.660Z"
+  },
+  "T1014": {
+   "name": "Rootkit",
+   "t": [
+    4
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:24.032Z"
+  },
+  "T1016": {
+   "name": "System Network Configuration Discovery",
+   "t": [
+    6
+   ],
+   "rev": "1.7",
+   "modified": "2025-10-24T17:48:56.618Z"
+  },
+  "T1016.001": {
+   "name": "Internet Connection Discovery",
+   "t": [
+    6
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:26.017Z"
+  },
+  "T1016.002": {
+   "name": "Wi-Fi Discovery",
+   "t": [
+    6
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:44.123Z"
+  },
+  "T1018": {
+   "name": "Remote System Discovery",
+   "t": [
+    6
+   ],
+   "rev": "3.6",
+   "modified": "2025-10-24T17:49:31.319Z"
+  },
+  "T1020": {
+   "name": "Automated Exfiltration",
+   "t": [
+    10
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:58.340Z"
+  },
+  "T1021": {
+   "name": "Remote Services",
+   "t": [
+    7
+   ],
+   "rev": "1.6",
+   "modified": "2025-10-24T17:48:48.472Z"
+  },
+  "T1021.001": {
+   "name": "Remote Desktop Protocol",
+   "t": [
+    7
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:49:33.524Z"
+  },
+  "T1021.002": {
+   "name": "SMB/Windows Admin Shares",
+   "t": [
+    7
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:45.700Z"
+  },
+  "T1021.003": {
+   "name": "Distributed Component Object Model",
+   "t": [
+    7
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:53.724Z"
+  },
+  "T1021.005": {
+   "name": "VNC",
+   "t": [
+    7
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:19.567Z"
+  },
+  "T1021.006": {
+   "name": "Windows Remote Management",
+   "t": [
+    7
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:51.000Z"
+  },
+  "T1025": {
+   "name": "Data from Removable Media",
+   "t": [
+    8
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:28.431Z"
+  },
+  "T1027": {
+   "name": "Obfuscated Files or Information",
+   "t": [
+    4
+   ],
+   "rev": "1.7",
+   "modified": "2025-10-24T17:49:15.265Z"
+  },
+  "T1027.001": {
+   "name": "Binary Padding",
+   "t": [
+    4
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:50.205Z"
+  },
+  "T1027.002": {
+   "name": "Software Packing",
+   "t": [
+    4
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:29.503Z"
+  },
+  "T1027.003": {
+   "name": "Steganography",
+   "t": [
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:20.395Z"
+  },
+  "T1027.004": {
+   "name": "Compile After Delivery",
+   "t": [
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:22.358Z"
+  },
+  "T1027.005": {
+   "name": "Indicator Removal from Tools",
+   "t": [
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:13.906Z"
+  },
+  "T1027.006": {
+   "name": "HTML Smuggling",
+   "t": [
+    4
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:27.501Z"
+  },
+  "T1027.007": {
+   "name": "Dynamic API Resolution",
+   "t": [
+    4
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-15T22:24:25.266Z"
+  },
+  "T1027.008": {
+   "name": "Stripped Payloads",
+   "t": [
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-04-15T19:58:18.337Z"
+  },
+  "T1027.009": {
+   "name": "Embedded Payloads",
+   "t": [
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-04-15T19:58:03.051Z"
+  },
+  "T1027.010": {
+   "name": "Command Obfuscation",
+   "t": [
+    4
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-15T22:06:13.992Z"
+  },
+  "T1027.011": {
+   "name": "Fileless Storage",
+   "t": [
+    4
+   ],
+   "rev": "2.1",
+   "modified": "2025-06-05T15:30:20.139Z"
+  },
+  "T1027.012": {
+   "name": "LNK Icon Smuggling",
+   "t": [
+    4
+   ],
+   "rev": "1.0",
+   "modified": "2025-10-24T17:49:04.385Z"
+  },
+  "T1027.013": {
+   "name": "Encrypted/Encoded File",
+   "t": [
+    4
+   ],
+   "rev": "1.1",
+   "modified": "2025-04-15T19:58:05.840Z"
+  },
+  "T1027.014": {
+   "name": "Polymorphic Code",
+   "t": [
+    4
+   ],
+   "rev": "1.1",
+   "modified": "2025-04-15T19:59:00.006Z"
+  },
+  "T1027.015": {
+   "name": "Compression",
+   "t": [
+    4
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-15T19:59:24.125Z"
+  },
+  "T1027.016": {
+   "name": "Junk Code Insertion",
+   "t": [
+    4
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-15T19:58:37.495Z"
+  },
+  "T1027.017": {
+   "name": "SVG Smuggling",
+   "t": [
+    4
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-15T19:58:43.263Z"
+  },
+  "T1029": {
+   "name": "Scheduled Transfer",
+   "t": [
+    10
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:45.522Z"
+  },
+  "T1030": {
+   "name": "Data Transfer Size Limits",
+   "t": [
+    10
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:20.770Z"
+  },
+  "T1033": {
+   "name": "System Owner/User Discovery",
+   "t": [
+    6
+   ],
+   "rev": "1.6",
+   "modified": "2025-10-24T17:48:20.366Z"
+  },
+  "T1036": {
+   "name": "Masquerading",
+   "t": [
+    4
+   ],
+   "rev": "1.8",
+   "modified": "2025-10-24T17:48:42.609Z"
+  },
+  "T1036.001": {
+   "name": "Invalid Code Signature",
+   "t": [
+    4
+   ],
+   "rev": "1.0",
+   "modified": "2025-10-24T17:49:15.520Z"
+  },
+  "T1036.002": {
+   "name": "Right-to-Left Override",
+   "t": [
+    4
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:58.683Z"
+  },
+  "T1036.003": {
+   "name": "Rename Legitimate Utilities",
+   "t": [
+    4
+   ],
+   "rev": "2.0",
+   "modified": "2025-10-24T17:49:18.517Z"
+  },
+  "T1036.004": {
+   "name": "Masquerade Task or Service",
+   "t": [
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:00.215Z"
+  },
+  "T1036.005": {
+   "name": "Match Legitimate Resource Name or Location",
+   "t": [
+    4
+   ],
+   "rev": "2.0",
+   "modified": "2025-10-24T17:48:28.950Z"
+  },
+  "T1036.007": {
+   "name": "Double File Extension",
+   "t": [
+    4
+   ],
+   "rev": "1.0",
+   "modified": "2025-10-24T17:48:25.732Z"
+  },
+  "T1036.008": {
+   "name": "Masquerade File Type",
+   "t": [
+    4
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-08T17:44:11.183Z"
+  },
+  "T1036.010": {
+   "name": "Masquerade Account Name",
+   "t": [
+    4
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-15T22:48:14.966Z"
+  },
+  "T1036.012": {
+   "name": "Browser Fingerprint",
+   "t": [
+    4
+   ],
+   "rev": "1.0",
+   "modified": "2025-10-19T19:41:22.343Z"
+  },
+  "T1037": {
+   "name": "Boot or Logon Initialization Scripts",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "2.4",
+   "modified": "2025-10-24T17:48:20.077Z"
+  },
+  "T1037.001": {
+   "name": "Logon Script (Windows)",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.0",
+   "modified": "2025-10-24T17:49:33.610Z"
+  },
+  "T1037.003": {
+   "name": "Network Logon Script",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.0",
+   "modified": "2025-10-24T17:49:21.921Z"
+  },
+  "T1039": {
+   "name": "Data from Network Shared Drive",
+   "t": [
+    8
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:49:13.555Z"
+  },
+  "T1040": {
+   "name": "Network Sniffing",
+   "t": [
+    5,
+    6
+   ],
+   "rev": "1.7",
+   "modified": "2025-10-24T17:48:36.910Z"
+  },
+  "T1041": {
+   "name": "Exfiltration Over C2 Channel",
+   "t": [
+    10
+   ],
+   "rev": "2.3",
+   "modified": "2025-10-24T17:49:06.675Z"
+  },
+  "T1046": {
+   "name": "Network Service Discovery",
+   "t": [
+    6
+   ],
+   "rev": "3.2",
+   "modified": "2025-10-24T17:49:31.494Z"
+  },
+  "T1047": {
+   "name": "Windows Management Instrumentation",
+   "t": [
+    1
+   ],
+   "rev": "1.6",
+   "modified": "2025-10-24T17:48:19.670Z"
+  },
+  "T1048": {
+   "name": "Exfiltration Over Alternative Protocol",
+   "t": [
+    10
+   ],
+   "rev": "1.6",
+   "modified": "2025-10-24T17:49:10.460Z"
+  },
+  "T1048.001": {
+   "name": "Exfiltration Over Symmetric Encrypted Non-C2 Protocol",
+   "t": [
+    10
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:59.332Z"
+  },
+  "T1048.002": {
+   "name": "Exfiltration Over Asymmetric Encrypted Non-C2 Protocol",
+   "t": [
+    10
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:05.552Z"
+  },
+  "T1048.003": {
+   "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+   "t": [
+    10
+   ],
+   "rev": "2.2",
+   "modified": "2025-10-24T17:49:39.079Z"
+  },
+  "T1049": {
+   "name": "System Network Connections Discovery",
+   "t": [
+    6
+   ],
+   "rev": "2.5",
+   "modified": "2025-10-24T17:49:01.094Z"
+  },
+  "T1052": {
+   "name": "Exfiltration Over Physical Medium",
+   "t": [
+    10
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:32.547Z"
+  },
+  "T1052.001": {
+   "name": "Exfiltration over USB",
+   "t": [
+    10
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:10.994Z"
+  },
+  "T1053": {
+   "name": "Scheduled Task/Job",
+   "t": [
+    1,
+    2,
+    3
+   ],
+   "rev": "2.4",
+   "modified": "2025-10-24T17:48:38.539Z"
+  },
+  "T1053.002": {
+   "name": "At",
+   "t": [
+    1,
+    2,
+    3
+   ],
+   "rev": "2.4",
+   "modified": "2025-10-24T17:49:36.495Z"
+  },
+  "T1053.005": {
+   "name": "Scheduled Task",
+   "t": [
+    1,
+    2,
+    3
+   ],
+   "rev": "1.8",
+   "modified": "2025-10-24T17:48:19.176Z"
+  },
+  "T1055": {
+   "name": "Process Injection",
+   "t": [
+    3,
+    4
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:48:43.053Z"
+  },
+  "T1055.001": {
+   "name": "Dynamic-link Library Injection",
+   "t": [
+    3,
+    4
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:49:36.680Z"
+  },
+  "T1055.002": {
+   "name": "Portable Executable Injection",
+   "t": [
+    3,
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:01.839Z"
+  },
+  "T1055.003": {
+   "name": "Thread Execution Hijacking",
+   "t": [
+    3,
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:42.433Z"
+  },
+  "T1055.004": {
+   "name": "Asynchronous Procedure Call",
+   "t": [
+    3,
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:00.298Z"
+  },
+  "T1055.005": {
+   "name": "Thread Local Storage",
+   "t": [
+    3,
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:32.111Z"
+  },
+  "T1055.011": {
+   "name": "Extra Window Memory Injection",
+   "t": [
+    3,
+    4
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:19.059Z"
+  },
+  "T1055.012": {
+   "name": "Process Hollowing",
+   "t": [
+    3,
+    4
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:49:14.559Z"
+  },
+  "T1055.013": {
+   "name": "Process Doppelgänging",
+   "t": [
+    3,
+    4
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:56.422Z"
+  },
+  "T1055.015": {
+   "name": "ListPlanting",
+   "t": [
+    3,
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:33.701Z"
+  },
+  "T1056": {
+   "name": "Input Capture",
+   "t": [
+    5,
+    8
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:49:17.884Z"
+  },
+  "T1056.001": {
+   "name": "Keylogging",
+   "t": [
+    5,
+    8
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:21.756Z"
+  },
+  "T1056.002": {
+   "name": "GUI Input Capture",
+   "t": [
+    5,
+    8
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:10.643Z"
+  },
+  "T1056.003": {
+   "name": "Web Portal Capture",
+   "t": [
+    5,
+    8
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:54.254Z"
+  },
+  "T1056.004": {
+   "name": "Credential API Hooking",
+   "t": [
+    5,
+    8
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:37.119Z"
+  },
+  "T1057": {
+   "name": "Process Discovery",
+   "t": [
+    6
+   ],
+   "rev": "1.6",
+   "modified": "2025-10-24T17:49:05.839Z"
+  },
+  "T1059": {
+   "name": "Command and Scripting Interpreter",
+   "t": [
+    1
+   ],
+   "rev": "2.6",
+   "modified": "2025-10-24T17:48:57.520Z"
+  },
+  "T1059.001": {
+   "name": "PowerShell",
+   "t": [
+    1
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:49:07.660Z"
+  },
+  "T1059.003": {
+   "name": "Windows Command Shell",
+   "t": [
+    1
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:49:25.722Z"
+  },
+  "T1059.005": {
+   "name": "Visual Basic",
+   "t": [
+    1
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:49:29.678Z"
+  },
+  "T1059.006": {
+   "name": "Python",
+   "t": [
+    1
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:23.660Z"
+  },
+  "T1059.007": {
+   "name": "JavaScript",
+   "t": [
+    1
+   ],
+   "rev": "2.2",
+   "modified": "2025-10-24T17:48:24.217Z"
+  },
+  "T1059.010": {
+   "name": "AutoHotKey & AutoIT",
+   "t": [
+    1
+   ],
+   "rev": "1.1",
+   "modified": "2025-04-15T19:58:23.600Z"
+  },
+  "T1059.011": {
+   "name": "Lua",
+   "t": [
+    1
+   ],
+   "rev": "1.1",
+   "modified": "2025-04-15T19:58:57.854Z"
+  },
+  "T1068": {
+   "name": "Exploitation for Privilege Escalation",
+   "t": [
+    3
+   ],
+   "rev": "1.6",
+   "modified": "2025-10-24T17:49:14.643Z"
+  },
+  "T1069": {
+   "name": "Permission Groups Discovery",
+   "t": [
+    6
+   ],
+   "rev": "2.6",
+   "modified": "2025-10-24T17:48:26.378Z"
+  },
+  "T1069.001": {
+   "name": "Local Groups",
+   "t": [
+    6
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:10.014Z"
+  },
+  "T1069.002": {
+   "name": "Domain Groups",
+   "t": [
+    6
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:33.946Z"
+  },
+  "T1070": {
+   "name": "Indicator Removal",
+   "t": [
+    4
+   ],
+   "rev": "2.4",
+   "modified": "2025-10-24T17:48:59.237Z"
+  },
+  "T1070.001": {
+   "name": "Clear Windows Event Logs",
+   "t": [
+    4
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:48:52.287Z"
+  },
+  "T1070.003": {
+   "name": "Clear Command History",
+   "t": [
+    4
+   ],
+   "rev": "1.6",
+   "modified": "2025-10-24T17:48:40.313Z"
+  },
+  "T1070.004": {
+   "name": "File Deletion",
+   "t": [
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:27.978Z"
+  },
+  "T1070.005": {
+   "name": "Network Share Connection Removal",
+   "t": [
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:11.691Z"
+  },
+  "T1070.006": {
+   "name": "Timestomp",
+   "t": [
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:43.937Z"
+  },
+  "T1070.007": {
+   "name": "Clear Network Connection History and Configurations",
+   "t": [
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-04-16T20:37:16.734Z"
+  },
+  "T1070.008": {
+   "name": "Clear Mailbox Data",
+   "t": [
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-04-15T21:56:59.810Z"
+  },
+  "T1070.009": {
+   "name": "Clear Persistence",
+   "t": [
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-04-16T20:37:21.515Z"
+  },
+  "T1070.010": {
+   "name": "Relocate Malware",
+   "t": [
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-05T16:08:40.119Z"
+  },
+  "T1071": {
+   "name": "Application Layer Protocol",
+   "t": [
+    9
+   ],
+   "rev": "2.4",
+   "modified": "2025-10-24T17:48:38.368Z"
+  },
+  "T1071.001": {
+   "name": "Web Protocols",
+   "t": [
+    9
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:49:29.591Z"
+  },
+  "T1071.002": {
+   "name": "File Transfer Protocols",
+   "t": [
+    9
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:49:08.302Z"
+  },
+  "T1071.003": {
+   "name": "Mail Protocols",
+   "t": [
+    9
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:48.564Z"
+  },
+  "T1071.004": {
+   "name": "DNS",
+   "t": [
+    9
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:48:27.877Z"
+  },
+  "T1071.005": {
+   "name": "Publish/Subscribe Protocols",
+   "t": [
+    9
+   ],
+   "rev": "1.1",
+   "modified": "2025-04-15T19:58:14.152Z"
+  },
+  "T1072": {
+   "name": "Software Deployment Tools",
+   "t": [
+    1,
+    7
+   ],
+   "rev": "3.2",
+   "modified": "2025-10-24T17:49:06.595Z"
+  },
+  "T1074": {
+   "name": "Data Staged",
+   "t": [
+    8
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:49:01.010Z"
+  },
+  "T1074.001": {
+   "name": "Local Data Staging",
+   "t": [
+    8
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:28.868Z"
+  },
+  "T1074.002": {
+   "name": "Remote Data Staging",
+   "t": [
+    8
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:38.453Z"
+  },
+  "T1078": {
+   "name": "Valid Accounts",
+   "t": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "rev": "2.8",
+   "modified": "2025-10-24T17:49:14.095Z"
+  },
+  "T1078.001": {
+   "name": "Default Accounts",
+   "t": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:48:51.181Z"
+  },
+  "T1078.002": {
+   "name": "Domain Accounts",
+   "t": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:49:21.034Z"
+  },
+  "T1078.003": {
+   "name": "Local Accounts",
+   "t": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:49:39.874Z"
+  },
+  "T1080": {
+   "name": "Taint Shared Content",
+   "t": [
+    7
+   ],
+   "rev": "1.6",
+   "modified": "2025-10-24T17:48:32.156Z"
+  },
+  "T1082": {
+   "name": "System Information Discovery",
+   "t": [
+    6
+   ],
+   "rev": "3.0",
+   "modified": "2025-10-24T17:48:38.277Z"
+  },
+  "T1083": {
+   "name": "File and Directory Discovery",
+   "t": [
+    6
+   ],
+   "rev": "1.7",
+   "modified": "2025-10-24T17:49:00.036Z"
+  },
+  "T1087": {
+   "name": "Account Discovery",
+   "t": [
+    6
+   ],
+   "rev": "2.6",
+   "modified": "2025-10-24T17:48:57.239Z"
+  },
+  "T1087.001": {
+   "name": "Local Account",
+   "t": [
+    6
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:48:32.515Z"
+  },
+  "T1087.002": {
+   "name": "Domain Account",
+   "t": [
+    6
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:31.050Z"
+  },
+  "T1087.003": {
+   "name": "Email Account",
+   "t": [
+    6
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:44.685Z"
+  },
+  "T1090": {
+   "name": "Proxy",
+   "t": [
+    9
+   ],
+   "rev": "3.2",
+   "modified": "2025-10-24T17:48:57.330Z"
+  },
+  "T1090.001": {
+   "name": "Internal Proxy",
+   "t": [
+    9
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:37.574Z"
+  },
+  "T1090.002": {
+   "name": "External Proxy",
+   "t": [
+    9
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:54.165Z"
+  },
+  "T1090.003": {
+   "name": "Multi-hop Proxy",
+   "t": [
+    9
+   ],
+   "rev": "2.4",
+   "modified": "2025-10-24T17:49:11.774Z"
+  },
+  "T1090.004": {
+   "name": "Domain Fronting",
+   "t": [
+    9
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:23.135Z"
+  },
+  "T1091": {
+   "name": "Replication Through Removable Media",
+   "t": [
+    0,
+    7
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:40.752Z"
+  },
+  "T1092": {
+   "name": "Communication Through Removable Media",
+   "t": [
+    9
+   ],
+   "rev": "1.0",
+   "modified": "2025-10-24T17:48:52.106Z"
+  },
+  "T1095": {
+   "name": "Non-Application Layer Protocol",
+   "t": [
+    9
+   ],
+   "rev": "2.4",
+   "modified": "2025-10-24T17:49:20.136Z"
+  },
+  "T1098": {
+   "name": "Account Manipulation",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "2.8",
+   "modified": "2025-10-24T17:49:10.273Z"
+  },
+  "T1098.002": {
+   "name": "Additional Email Delegate Permissions",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "2.2",
+   "modified": "2025-10-24T17:49:32.801Z"
+  },
+  "T1098.005": {
+   "name": "Device Registration",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.4",
+   "modified": "2025-05-22T21:02:06.575Z"
+  },
+  "T1098.007": {
+   "name": "Additional Local or Domain Groups",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.1",
+   "modified": "2025-09-26T18:25:02.290Z"
+  },
+  "T1102": {
+   "name": "Web Service",
+   "t": [
+    9
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:02.831Z"
+  },
+  "T1102.001": {
+   "name": "Dead Drop Resolver",
+   "t": [
+    9
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:37.828Z"
+  },
+  "T1102.002": {
+   "name": "Bidirectional Communication",
+   "t": [
+    9
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:18.602Z"
+  },
+  "T1102.003": {
+   "name": "One-Way Communication",
+   "t": [
+    9
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:08.849Z"
+  },
+  "T1104": {
+   "name": "Multi-Stage Channels",
+   "t": [
+    9
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:03.646Z"
+  },
+  "T1105": {
+   "name": "Ingress Tool Transfer",
+   "t": [
+    9
+   ],
+   "rev": "2.6",
+   "modified": "2025-10-24T17:49:32.714Z"
+  },
+  "T1106": {
+   "name": "Native API",
+   "t": [
+    1
+   ],
+   "rev": "2.3",
+   "modified": "2025-10-24T17:48:39.785Z"
+  },
+  "T1110": {
+   "name": "Brute Force",
+   "t": [
+    5
+   ],
+   "rev": "2.8",
+   "modified": "2025-10-24T17:49:12.218Z"
+  },
+  "T1110.001": {
+   "name": "Password Guessing",
+   "t": [
+    5
+   ],
+   "rev": "1.7",
+   "modified": "2025-10-24T17:48:21.929Z"
+  },
+  "T1110.002": {
+   "name": "Password Cracking",
+   "t": [
+    5
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:48:29.397Z"
+  },
+  "T1110.003": {
+   "name": "Password Spraying",
+   "t": [
+    5
+   ],
+   "rev": "1.8",
+   "modified": "2025-10-24T17:48:53.996Z"
+  },
+  "T1110.004": {
+   "name": "Credential Stuffing",
+   "t": [
+    5
+   ],
+   "rev": "1.7",
+   "modified": "2025-10-24T17:49:14.923Z"
+  },
+  "T1111": {
+   "name": "Multi-Factor Authentication Interception",
+   "t": [
+    5
+   ],
+   "rev": "2.1",
+   "modified": "2025-10-24T17:49:29.231Z"
+  },
+  "T1112": {
+   "name": "Modify Registry",
+   "t": [
+    2,
+    4
+   ],
+   "rev": "2.0",
+   "modified": "2025-10-24T17:48:49.294Z"
+  },
+  "T1113": {
+   "name": "Screen Capture",
+   "t": [
+    8
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:19.886Z"
+  },
+  "T1114": {
+   "name": "Email Collection",
+   "t": [
+    8
+   ],
+   "rev": "2.6",
+   "modified": "2025-10-24T17:48:26.463Z"
+  },
+  "T1114.001": {
+   "name": "Local Email Collection",
+   "t": [
+    8
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:29.669Z"
+  },
+  "T1114.002": {
+   "name": "Remote Email Collection",
+   "t": [
+    8
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:15.355Z"
+  },
+  "T1114.003": {
+   "name": "Email Forwarding Rule",
+   "t": [
+    8
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:49:00.920Z"
+  },
+  "T1115": {
+   "name": "Clipboard Data",
+   "t": [
+    8
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:36.079Z"
+  },
+  "T1119": {
+   "name": "Automated Collection",
+   "t": [
+    8
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:48:35.995Z"
+  },
+  "T1120": {
+   "name": "Peripheral Device Discovery",
+   "t": [
+    6
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:48:37.563Z"
+  },
+  "T1123": {
+   "name": "Audio Capture",
+   "t": [
+    8
+   ],
+   "rev": "1.0",
+   "modified": "2025-10-24T17:48:24.702Z"
+  },
+  "T1124": {
+   "name": "System Time Discovery",
+   "t": [
+    6
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:49:36.399Z"
+  },
+  "T1125": {
+   "name": "Video Capture",
+   "t": [
+    8
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:56.077Z"
+  },
+  "T1127": {
+   "name": "Trusted Developer Utilities Proxy Execution",
+   "t": [
+    4
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:40.055Z"
+  },
+  "T1127.001": {
+   "name": "MSBuild",
+   "t": [
+    4
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:49:22.881Z"
+  },
+  "T1127.002": {
+   "name": "ClickOnce",
+   "t": [
+    4
+   ],
+   "rev": "1.1",
+   "modified": "2025-04-15T19:59:08.154Z"
+  },
+  "T1127.003": {
+   "name": "JamPlus",
+   "t": [
+    4
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-17T21:42:31.066Z"
+  },
+  "T1129": {
+   "name": "Shared Modules",
+   "t": [
+    1
+   ],
+   "rev": "2.3",
+   "modified": "2025-10-24T17:48:22.302Z"
+  },
+  "T1132": {
+   "name": "Data Encoding",
+   "t": [
+    9
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:23.915Z"
+  },
+  "T1132.001": {
+   "name": "Standard Encoding",
+   "t": [
+    9
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:20.938Z"
+  },
+  "T1132.002": {
+   "name": "Non-Standard Encoding",
+   "t": [
+    9
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:27.237Z"
+  },
+  "T1133": {
+   "name": "External Remote Services",
+   "t": [
+    0,
+    2
+   ],
+   "rev": "2.5",
+   "modified": "2025-10-24T17:48:24.982Z"
+  },
+  "T1134": {
+   "name": "Access Token Manipulation",
+   "t": [
+    3,
+    4
+   ],
+   "rev": "2.1",
+   "modified": "2025-10-24T17:49:29.051Z"
+  },
+  "T1134.001": {
+   "name": "Token Impersonation/Theft",
+   "t": [
+    3,
+    4
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:04.117Z"
+  },
+  "T1134.002": {
+   "name": "Create Process with Token",
+   "t": [
+    3,
+    4
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:53.370Z"
+  },
+  "T1134.003": {
+   "name": "Make and Impersonate Token",
+   "t": [
+    3,
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:05.200Z"
+  },
+  "T1134.004": {
+   "name": "Parent PID Spoofing",
+   "t": [
+    3,
+    4
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:06.759Z"
+  },
+  "T1134.005": {
+   "name": "SID-History Injection",
+   "t": [
+    3,
+    4
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:16.316Z"
+  },
+  "T1135": {
+   "name": "Network Share Discovery",
+   "t": [
+    6
+   ],
+   "rev": "3.2",
+   "modified": "2025-10-24T17:48:37.475Z"
+  },
+  "T1136": {
+   "name": "Create Account",
+   "t": [
+    2
+   ],
+   "rev": "2.6",
+   "modified": "2025-10-24T17:49:30.136Z"
+  },
+  "T1136.001": {
+   "name": "Local Account",
+   "t": [
+    2
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:48:51.903Z"
+  },
+  "T1136.002": {
+   "name": "Domain Account",
+   "t": [
+    2
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:57.883Z"
+  },
+  "T1137": {
+   "name": "Office Application Startup",
+   "t": [
+    2
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:48:34.614Z"
+  },
+  "T1137.001": {
+   "name": "Office Template Macros",
+   "t": [
+    2
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:59.432Z"
+  },
+  "T1137.002": {
+   "name": "Office Test",
+   "t": [
+    2
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:34.588Z"
+  },
+  "T1137.003": {
+   "name": "Outlook Forms",
+   "t": [
+    2
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:12.562Z"
+  },
+  "T1137.004": {
+   "name": "Outlook Home Page",
+   "t": [
+    2
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:18.872Z"
+  },
+  "T1137.005": {
+   "name": "Outlook Rules",
+   "t": [
+    2
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:41.026Z"
+  },
+  "T1137.006": {
+   "name": "Add-ins",
+   "t": [
+    2
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:37.911Z"
+  },
+  "T1140": {
+   "name": "Deobfuscate/Decode Files or Information",
+   "t": [
+    4
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:48:40.925Z"
+  },
+  "T1176": {
+   "name": "Software Extensions",
+   "t": [
+    2
+   ],
+   "rev": "2.0",
+   "modified": "2025-10-24T17:48:39.525Z"
+  },
+  "T1176.001": {
+   "name": "Browser Extensions",
+   "t": [
+    2
+   ],
+   "rev": "1.1",
+   "modified": "2025-09-22T17:00:42.545Z"
+  },
+  "T1176.002": {
+   "name": "IDE Extensions",
+   "t": [
+    2
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-23T12:40:46.664Z"
+  },
+  "T1185": {
+   "name": "Browser Session Hijacking",
+   "t": [
+    8
+   ],
+   "rev": "2.1",
+   "modified": "2025-10-24T17:48:48.383Z"
+  },
+  "T1187": {
+   "name": "Forced Authentication",
+   "t": [
+    5
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:49:16.134Z"
+  },
+  "T1189": {
+   "name": "Drive-by Compromise",
+   "t": [
+    0
+   ],
+   "rev": "1.7",
+   "modified": "2025-10-24T17:49:28.067Z"
+  },
+  "T1190": {
+   "name": "Exploit Public-Facing Application",
+   "t": [
+    0
+   ],
+   "rev": "2.8",
+   "modified": "2025-10-24T17:48:41.788Z"
+  },
+  "T1195": {
+   "name": "Supply Chain Compromise",
+   "t": [
+    0
+   ],
+   "rev": "1.7",
+   "modified": "2025-10-24T17:48:41.675Z"
+  },
+  "T1195.001": {
+   "name": "Compromise Software Dependencies and Development Tools",
+   "t": [
+    0
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:27.436Z"
+  },
+  "T1195.002": {
+   "name": "Compromise Software Supply Chain",
+   "t": [
+    0
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:18.341Z"
+  },
+  "T1195.003": {
+   "name": "Compromise Hardware Supply Chain",
+   "t": [
+    0
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:39.693Z"
+  },
+  "T1197": {
+   "name": "BITS Jobs",
+   "t": [
+    2,
+    4
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:49:22.711Z"
+  },
+  "T1199": {
+   "name": "Trusted Relationship",
+   "t": [
+    0
+   ],
+   "rev": "2.4",
+   "modified": "2025-11-12T15:42:52.705Z"
+  },
+  "T1200": {
+   "name": "Hardware Additions",
+   "t": [
+    0
+   ],
+   "rev": "1.7",
+   "modified": "2025-10-24T17:49:26.803Z"
+  },
+  "T1201": {
+   "name": "Password Policy Discovery",
+   "t": [
+    6
+   ],
+   "rev": "1.7",
+   "modified": "2025-10-24T17:49:15.781Z"
+  },
+  "T1202": {
+   "name": "Indirect Command Execution",
+   "t": [
+    4
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:40.495Z"
+  },
+  "T1203": {
+   "name": "Exploitation for Client Execution",
+   "t": [
+    1
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:49:18.695Z"
+  },
+  "T1204": {
+   "name": "User Execution",
+   "t": [
+    1
+   ],
+   "rev": "1.8",
+   "modified": "2025-10-24T17:49:04.940Z"
+  },
+  "T1204.001": {
+   "name": "Malicious Link",
+   "t": [
+    1
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:35.144Z"
+  },
+  "T1204.002": {
+   "name": "Malicious File",
+   "t": [
+    1
+   ],
+   "rev": "1.6",
+   "modified": "2025-10-24T17:48:31.674Z"
+  },
+  "T1204.004": {
+   "name": "Malicious Copy and Paste",
+   "t": [
+    1
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-05T17:30:01.834Z"
+  },
+  "T1204.005": {
+   "name": "Malicious Library",
+   "t": [
+    1
+   ],
+   "rev": "1.0",
+   "modified": "2025-05-22T21:22:40.822Z"
+  },
+  "T1205": {
+   "name": "Traffic Signaling",
+   "t": [
+    2,
+    4,
+    9
+   ],
+   "rev": "2.5",
+   "modified": "2025-10-24T17:48:43.225Z"
+  },
+  "T1205.001": {
+   "name": "Port Knocking",
+   "t": [
+    2,
+    4,
+    9
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:04.301Z"
+  },
+  "T1205.002": {
+   "name": "Socket Filters",
+   "t": [
+    2,
+    4,
+    9
+   ],
+   "rev": "1.0",
+   "modified": "2025-10-24T17:48:19.274Z"
+  },
+  "T1207": {
+   "name": "Rogue Domain Controller",
+   "t": [
+    4
+   ],
+   "rev": "2.2",
+   "modified": "2025-10-24T17:48:48.823Z"
+  },
+  "T1210": {
+   "name": "Exploitation of Remote Services",
+   "t": [
+    7
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:09.112Z"
+  },
+  "T1211": {
+   "name": "Exploitation for Defense Evasion",
+   "t": [
+    4
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:49:39.960Z"
+  },
+  "T1212": {
+   "name": "Exploitation for Credential Access",
+   "t": [
+    5
+   ],
+   "rev": "1.6",
+   "modified": "2025-10-24T17:49:08.674Z"
+  },
+  "T1213": {
+   "name": "Data from Information Repositories",
+   "t": [
+    8
+   ],
+   "rev": "3.4",
+   "modified": "2025-10-24T17:49:26.262Z"
+  },
+  "T1213.002": {
+   "name": "Sharepoint",
+   "t": [
+    8
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:22.832Z"
+  },
+  "T1213.006": {
+   "name": "Databases",
+   "t": [
+    8
+   ],
+   "rev": "1.0",
+   "modified": "2025-10-21T23:54:04.429Z"
+  },
+  "T1216": {
+   "name": "System Script Proxy Execution",
+   "t": [
+    4
+   ],
+   "rev": "2.1",
+   "modified": "2025-10-24T17:49:37.665Z"
+  },
+  "T1216.001": {
+   "name": "PubPrn",
+   "t": [
+    4
+   ],
+   "rev": "2.1",
+   "modified": "2025-10-24T17:48:22.022Z"
+  },
+  "T1216.002": {
+   "name": "SyncAppvPublishingServer",
+   "t": [
+    4
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-15T23:13:55.573Z"
+  },
+  "T1217": {
+   "name": "Browser Information Discovery",
+   "t": [
+    6
+   ],
+   "rev": "2.0",
+   "modified": "2025-10-24T17:48:50.561Z"
+  },
+  "T1218": {
+   "name": "System Binary Proxy Execution",
+   "t": [
+    4
+   ],
+   "rev": "3.2",
+   "modified": "2025-10-24T17:48:43.406Z"
+  },
+  "T1218.001": {
+   "name": "Compiled HTML File",
+   "t": [
+    4
+   ],
+   "rev": "2.2",
+   "modified": "2025-10-24T17:49:11.609Z"
+  },
+  "T1218.002": {
+   "name": "Control Panel",
+   "t": [
+    4
+   ],
+   "rev": "2.1",
+   "modified": "2025-10-24T17:48:45.979Z"
+  },
+  "T1218.003": {
+   "name": "CMSTP",
+   "t": [
+    4
+   ],
+   "rev": "2.2",
+   "modified": "2025-10-24T17:48:45.149Z"
+  },
+  "T1218.004": {
+   "name": "InstallUtil",
+   "t": [
+    4
+   ],
+   "rev": "2.1",
+   "modified": "2025-10-24T17:48:34.798Z"
+  },
+  "T1218.005": {
+   "name": "Mshta",
+   "t": [
+    4
+   ],
+   "rev": "2.1",
+   "modified": "2025-10-24T17:49:03.265Z"
+  },
+  "T1218.007": {
+   "name": "Msiexec",
+   "t": [
+    4
+   ],
+   "rev": "2.1",
+   "modified": "2025-10-24T17:48:38.626Z"
+  },
+  "T1218.008": {
+   "name": "Odbcconf",
+   "t": [
+    4
+   ],
+   "rev": "2.1",
+   "modified": "2025-10-24T17:48:55.622Z"
+  },
+  "T1218.009": {
+   "name": "Regsvcs/Regasm",
+   "t": [
+    4
+   ],
+   "rev": "2.1",
+   "modified": "2025-10-24T17:49:21.181Z"
+  },
+  "T1218.010": {
+   "name": "Regsvr32",
+   "t": [
+    4
+   ],
+   "rev": "2.2",
+   "modified": "2025-10-24T17:49:17.377Z"
+  },
+  "T1218.011": {
+   "name": "Rundll32",
+   "t": [
+    4
+   ],
+   "rev": "2.5",
+   "modified": "2025-10-24T17:48:20.567Z"
+  },
+  "T1218.012": {
+   "name": "Verclsid",
+   "t": [
+    4
+   ],
+   "rev": "2.1",
+   "modified": "2025-10-24T17:49:01.930Z"
+  },
+  "T1218.013": {
+   "name": "Mavinject",
+   "t": [
+    4
+   ],
+   "rev": "2.0",
+   "modified": "2025-10-24T17:48:28.606Z"
+  },
+  "T1218.014": {
+   "name": "MMC",
+   "t": [
+    4
+   ],
+   "rev": "2.1",
+   "modified": "2025-10-24T17:49:40.236Z"
+  },
+  "T1218.015": {
+   "name": "Electron Applications",
+   "t": [
+    4
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-15T22:24:54.174Z"
+  },
+  "T1219": {
+   "name": "Remote Access Tools",
+   "t": [
+    9
+   ],
+   "rev": "3.0",
+   "modified": "2025-10-24T17:48:42.154Z"
+  },
+  "T1219.001": {
+   "name": "IDE Tunneling",
+   "t": [
+    9
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-22T16:34:13.454Z"
+  },
+  "T1219.002": {
+   "name": "Remote Desktop Software",
+   "t": [
+    9
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-16T16:42:15.226Z"
+  },
+  "T1219.003": {
+   "name": "Remote Access Hardware",
+   "t": [
+    9
+   ],
+   "rev": "1.0",
+   "modified": "2025-05-02T19:13:42.314Z"
+  },
+  "T1220": {
+   "name": "XSL Script Processing",
+   "t": [
+    4
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:33.993Z"
+  },
+  "T1221": {
+   "name": "Template Injection",
+   "t": [
+    4
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:49:28.862Z"
+  },
+  "T1222": {
+   "name": "File and Directory Permissions Modification",
+   "t": [
+    4
+   ],
+   "rev": "2.3",
+   "modified": "2025-10-24T17:48:52.570Z"
+  },
+  "T1222.001": {
+   "name": "Windows File and Directory Permissions Modification",
+   "t": [
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:37.826Z"
+  },
+  "T1480": {
+   "name": "Execution Guardrails",
+   "t": [
+    4
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:03.764Z"
+  },
+  "T1480.001": {
+   "name": "Environmental Keying",
+   "t": [
+    4
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:35.768Z"
+  },
+  "T1480.002": {
+   "name": "Mutual Exclusion",
+   "t": [
+    4
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-15T22:50:39.088Z"
+  },
+  "T1482": {
+   "name": "Domain Trust Discovery",
+   "t": [
+    6
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:58.061Z"
+  },
+  "T1484": {
+   "name": "Domain or Tenant Policy Modification",
+   "t": [
+    3,
+    4
+   ],
+   "rev": "3.2",
+   "modified": "2025-10-24T17:49:33.897Z"
+  },
+  "T1484.001": {
+   "name": "Group Policy Modification",
+   "t": [
+    3,
+    4
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:50.475Z"
+  },
+  "T1484.002": {
+   "name": "Trust Modification",
+   "t": [
+    3,
+    4
+   ],
+   "rev": "2.2",
+   "modified": "2025-10-24T17:48:32.244Z"
+  },
+  "T1485": {
+   "name": "Data Destruction",
+   "t": [
+    11
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:49:27.149Z"
+  },
+  "T1486": {
+   "name": "Data Encrypted for Impact",
+   "t": [
+    11
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:49:16.589Z"
+  },
+  "T1489": {
+   "name": "Service Stop",
+   "t": [
+    11
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:48:30.688Z"
+  },
+  "T1490": {
+   "name": "Inhibit System Recovery",
+   "t": [
+    11
+   ],
+   "rev": "1.6",
+   "modified": "2025-10-24T17:49:37.297Z"
+  },
+  "T1491": {
+   "name": "Defacement",
+   "t": [
+    11
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:48:49.761Z"
+  },
+  "T1491.001": {
+   "name": "Internal Defacement",
+   "t": [
+    11
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:05.030Z"
+  },
+  "T1491.002": {
+   "name": "External Defacement",
+   "t": [
+    11
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:23.460Z"
+  },
+  "T1495": {
+   "name": "Firmware Corruption",
+   "t": [
+    11
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:37.207Z"
+  },
+  "T1496": {
+   "name": "Resource Hijacking",
+   "t": [
+    11
+   ],
+   "rev": "2.0",
+   "modified": "2025-10-24T17:49:24.276Z"
+  },
+  "T1496.001": {
+   "name": "Compute Hijacking",
+   "t": [
+    11
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-15T22:08:46.014Z"
+  },
+  "T1496.002": {
+   "name": "Bandwidth Hijacking",
+   "t": [
+    11
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-15T21:52:31.979Z"
+  },
+  "T1497": {
+   "name": "Virtualization/Sandbox Evasion",
+   "t": [
+    4,
+    6
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:49:02.638Z"
+  },
+  "T1497.001": {
+   "name": "System Checks",
+   "t": [
+    4,
+    6
+   ],
+   "rev": "2.3",
+   "modified": "2025-10-24T17:48:33.591Z"
+  },
+  "T1497.002": {
+   "name": "User Activity Based Checks",
+   "t": [
+    4,
+    6
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:06.305Z"
+  },
+  "T1497.003": {
+   "name": "Time Based Checks",
+   "t": [
+    4,
+    6
+   ],
+   "rev": "2.0",
+   "modified": "2025-10-24T17:48:44.870Z"
+  },
+  "T1498": {
+   "name": "Network Denial of Service",
+   "t": [
+    11
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:28.162Z"
+  },
+  "T1498.001": {
+   "name": "Direct Network Flood",
+   "t": [
+    11
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:48:22.567Z"
+  },
+  "T1498.002": {
+   "name": "Reflection Amplification",
+   "t": [
+    11
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:48:38.890Z"
+  },
+  "T1499": {
+   "name": "Endpoint Denial of Service",
+   "t": [
+    11
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:22.088Z"
+  },
+  "T1499.001": {
+   "name": "OS Exhaustion Flood",
+   "t": [
+    11
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:23.935Z"
+  },
+  "T1499.002": {
+   "name": "Service Exhaustion Flood",
+   "t": [
+    11
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:48:39.609Z"
+  },
+  "T1499.003": {
+   "name": "Application Exhaustion Flood",
+   "t": [
+    11
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:27.259Z"
+  },
+  "T1499.004": {
+   "name": "Application or System Exploitation",
+   "t": [
+    11
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:34.531Z"
+  },
+  "T1505": {
+   "name": "Server Software Component",
+   "t": [
+    2
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:49:27.065Z"
+  },
+  "T1505.001": {
+   "name": "SQL Stored Procedures",
+   "t": [
+    2
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:38.624Z"
+  },
+  "T1505.002": {
+   "name": "Transport Agent",
+   "t": [
+    2
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:38.001Z"
+  },
+  "T1505.003": {
+   "name": "Web Shell",
+   "t": [
+    2
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:48:50.387Z"
+  },
+  "T1505.004": {
+   "name": "IIS Components",
+   "t": [
+    2
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:15.437Z"
+  },
+  "T1505.005": {
+   "name": "Terminal Services DLL",
+   "t": [
+    2
+   ],
+   "rev": "1.0",
+   "modified": "2025-10-24T17:48:39.258Z"
+  },
+  "T1518": {
+   "name": "Software Discovery",
+   "t": [
+    6
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:49:31.671Z"
+  },
+  "T1518.001": {
+   "name": "Security Software Discovery",
+   "t": [
+    6
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:49:23.401Z"
+  },
+  "T1518.002": {
+   "name": "Backup Software Discovery",
+   "t": [
+    6
+   ],
+   "rev": "1.0",
+   "modified": "2025-10-22T03:53:48.786Z"
+  },
+  "T1529": {
+   "name": "System Shutdown/Reboot",
+   "t": [
+    11
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:49:40.145Z"
+  },
+  "T1531": {
+   "name": "Account Access Removal",
+   "t": [
+    11
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:49:14.836Z"
+  },
+  "T1534": {
+   "name": "Internal Spearphishing",
+   "t": [
+    7
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:49:09.394Z"
+  },
+  "T1539": {
+   "name": "Steal Web Session Cookie",
+   "t": [
+    5
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:48:25.272Z"
+  },
+  "T1542": {
+   "name": "Pre-OS Boot",
+   "t": [
+    2,
+    4
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:01.466Z"
+  },
+  "T1542.001": {
+   "name": "System Firmware",
+   "t": [
+    2,
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:26.714Z"
+  },
+  "T1542.002": {
+   "name": "Component Firmware",
+   "t": [
+    2,
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:59.147Z"
+  },
+  "T1542.003": {
+   "name": "Bootkit",
+   "t": [
+    2,
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:28.341Z"
+  },
+  "T1543": {
+   "name": "Create or Modify System Process",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:24.896Z"
+  },
+  "T1543.003": {
+   "name": "Windows Service",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.6",
+   "modified": "2025-10-24T17:48:33.408Z"
+  },
+  "T1546": {
+   "name": "Event Triggered Execution",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:49:15.866Z"
+  },
+  "T1546.001": {
+   "name": "Change Default File Association",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:07.854Z"
+  },
+  "T1546.002": {
+   "name": "Screensaver",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:24.634Z"
+  },
+  "T1546.003": {
+   "name": "Windows Management Instrumentation Event Subscription",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:49:06.119Z"
+  },
+  "T1546.007": {
+   "name": "Netsh Helper DLL",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:37.405Z"
+  },
+  "T1546.008": {
+   "name": "Accessibility Features",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:56.964Z"
+  },
+  "T1546.009": {
+   "name": "AppCert DLLs",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:00.663Z"
+  },
+  "T1546.010": {
+   "name": "AppInit DLLs",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:24.008Z"
+  },
+  "T1546.011": {
+   "name": "Application Shimming",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:42.703Z"
+  },
+  "T1546.012": {
+   "name": "Image File Execution Options Injection",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:55.526Z"
+  },
+  "T1546.013": {
+   "name": "PowerShell Profile",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:24.124Z"
+  },
+  "T1546.015": {
+   "name": "Component Object Model Hijacking",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:18.160Z"
+  },
+  "T1546.016": {
+   "name": "Installer Packages",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.2",
+   "modified": "2025-04-15T19:59:13.167Z"
+  },
+  "T1546.018": {
+   "name": "Python Startup Hooks",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.0",
+   "modified": "2025-10-21T02:35:20.850Z"
+  },
+  "T1547": {
+   "name": "Boot or Logon Autostart Execution",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:29.846Z"
+  },
+  "T1547.001": {
+   "name": "Registry Run Keys / Startup Folder",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "2.1",
+   "modified": "2025-10-24T17:49:09.744Z"
+  },
+  "T1547.002": {
+   "name": "Authentication Package",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:17.208Z"
+  },
+  "T1547.003": {
+   "name": "Time Providers",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:51.278Z"
+  },
+  "T1547.004": {
+   "name": "Winlogon Helper DLL",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:53.539Z"
+  },
+  "T1547.005": {
+   "name": "Security Support Provider",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:46.245Z"
+  },
+  "T1547.008": {
+   "name": "LSASS Driver",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:35.318Z"
+  },
+  "T1547.009": {
+   "name": "Shortcut Modification",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:44.403Z"
+  },
+  "T1547.010": {
+   "name": "Port Monitors",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:42.872Z"
+  },
+  "T1547.012": {
+   "name": "Print Processors",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:35.261Z"
+  },
+  "T1547.014": {
+   "name": "Active Setup",
+   "t": [
+    2,
+    3
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:31.226Z"
+  },
+  "T1548": {
+   "name": "Abuse Elevation Control Mechanism",
+   "t": [
+    3,
+    4
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:48:53.277Z"
+  },
+  "T1548.002": {
+   "name": "Bypass User Account Control",
+   "t": [
+    3,
+    4
+   ],
+   "rev": "2.2",
+   "modified": "2025-10-24T17:48:25.823Z"
+  },
+  "T1550": {
+   "name": "Use Alternate Authentication Material",
+   "t": [
+    4,
+    7
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:48:46.684Z"
+  },
+  "T1550.002": {
+   "name": "Pass the Hash",
+   "t": [
+    4,
+    7
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:32.459Z"
+  },
+  "T1550.003": {
+   "name": "Pass the Ticket",
+   "t": [
+    4,
+    7
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:59.861Z"
+  },
+  "T1552": {
+   "name": "Unsecured Credentials",
+   "t": [
+    5
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:48:42.785Z"
+  },
+  "T1552.001": {
+   "name": "Credentials In Files",
+   "t": [
+    5
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:03.000Z"
+  },
+  "T1552.002": {
+   "name": "Credentials in Registry",
+   "t": [
+    5
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:37.378Z"
+  },
+  "T1552.003": {
+   "name": "Shell History",
+   "t": [
+    5
+   ],
+   "rev": "2.0",
+   "modified": "2025-10-24T17:49:02.375Z"
+  },
+  "T1552.004": {
+   "name": "Private Keys",
+   "t": [
+    5
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:50.819Z"
+  },
+  "T1552.006": {
+   "name": "Group Policy Preferences",
+   "t": [
+    5
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:05.282Z"
+  },
+  "T1553": {
+   "name": "Subvert Trust Controls",
+   "t": [
+    4
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:16.766Z"
+  },
+  "T1553.002": {
+   "name": "Code Signing",
+   "t": [
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:37.098Z"
+  },
+  "T1553.003": {
+   "name": "SIP and Trust Provider Hijacking",
+   "t": [
+    4
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:48.200Z"
+  },
+  "T1553.004": {
+   "name": "Install Root Certificate",
+   "t": [
+    4
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:21.832Z"
+  },
+  "T1553.005": {
+   "name": "Mark-of-the-Web Bypass",
+   "t": [
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:01.286Z"
+  },
+  "T1553.006": {
+   "name": "Code Signing Policy Modification",
+   "t": [
+    4
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:48.927Z"
+  },
+  "T1554": {
+   "name": "Compromise Host Software Binary",
+   "t": [
+    2
+   ],
+   "rev": "2.2",
+   "modified": "2025-10-24T17:49:07.572Z"
+  },
+  "T1555": {
+   "name": "Credentials from Password Stores",
+   "t": [
+    5
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:41.974Z"
+  },
+  "T1555.003": {
+   "name": "Credentials from Web Browsers",
+   "t": [
+    5
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:49.577Z"
+  },
+  "T1555.004": {
+   "name": "Windows Credential Manager",
+   "t": [
+    5
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:26.444Z"
+  },
+  "T1555.005": {
+   "name": "Password Managers",
+   "t": [
+    5
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:36.347Z"
+  },
+  "T1556": {
+   "name": "Modify Authentication Process",
+   "t": [
+    2,
+    4,
+    5
+   ],
+   "rev": "2.6",
+   "modified": "2025-10-24T17:49:36.944Z"
+  },
+  "T1556.001": {
+   "name": "Domain Controller Authentication",
+   "t": [
+    2,
+    4,
+    5
+   ],
+   "rev": "2.1",
+   "modified": "2025-10-24T17:49:27.324Z"
+  },
+  "T1556.002": {
+   "name": "Password Filter DLL",
+   "t": [
+    2,
+    4,
+    5
+   ],
+   "rev": "2.1",
+   "modified": "2025-10-24T17:48:39.067Z"
+  },
+  "T1556.005": {
+   "name": "Reversible Encryption",
+   "t": [
+    2,
+    4,
+    5
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:27.587Z"
+  },
+  "T1556.006": {
+   "name": "Multi-Factor Authentication",
+   "t": [
+    2,
+    4,
+    5
+   ],
+   "rev": "1.4",
+   "modified": "2025-04-15T19:58:59.338Z"
+  },
+  "T1556.007": {
+   "name": "Hybrid Identity",
+   "t": [
+    2,
+    4,
+    5
+   ],
+   "rev": "1.1",
+   "modified": "2025-04-15T22:40:10.913Z"
+  },
+  "T1556.008": {
+   "name": "Network Provider DLL",
+   "t": [
+    2,
+    4,
+    5
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-15T22:51:56.379Z"
+  },
+  "T1557": {
+   "name": "Adversary-in-the-Middle",
+   "t": [
+    5,
+    8
+   ],
+   "rev": "2.5",
+   "modified": "2025-10-24T17:48:20.163Z"
+  },
+  "T1557.001": {
+   "name": "LLMNR/NBT-NS Poisoning and SMB Relay",
+   "t": [
+    5,
+    8
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:48:52.462Z"
+  },
+  "T1557.002": {
+   "name": "ARP Cache Poisoning",
+   "t": [
+    5,
+    8
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:23.221Z"
+  },
+  "T1557.003": {
+   "name": "DHCP Spoofing",
+   "t": [
+    5,
+    8
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:49.941Z"
+  },
+  "T1558": {
+   "name": "Steal or Forge Kerberos Tickets",
+   "t": [
+    5
+   ],
+   "rev": "1.7",
+   "modified": "2025-10-24T17:48:41.885Z"
+  },
+  "T1558.001": {
+   "name": "Golden Ticket",
+   "t": [
+    5
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:58.155Z"
+  },
+  "T1558.002": {
+   "name": "Silver Ticket",
+   "t": [
+    5
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:26.177Z"
+  },
+  "T1558.003": {
+   "name": "Kerberoasting",
+   "t": [
+    5
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:36.038Z"
+  },
+  "T1558.004": {
+   "name": "AS-REP Roasting",
+   "t": [
+    5
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:39.884Z"
+  },
+  "T1559": {
+   "name": "Inter-Process Communication",
+   "t": [
+    1
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:49:13.194Z"
+  },
+  "T1559.001": {
+   "name": "Component Object Model",
+   "t": [
+    1
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:35.814Z"
+  },
+  "T1559.002": {
+   "name": "Dynamic Data Exchange",
+   "t": [
+    1
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:48:31.581Z"
+  },
+  "T1560": {
+   "name": "Archive Collected Data",
+   "t": [
+    8
+   ],
+   "rev": "1.0",
+   "modified": "2025-10-24T17:48:48.023Z"
+  },
+  "T1560.001": {
+   "name": "Archive via Utility",
+   "t": [
+    8
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:19.477Z"
+  },
+  "T1560.002": {
+   "name": "Archive via Library",
+   "t": [
+    8
+   ],
+   "rev": "1.0",
+   "modified": "2025-10-24T17:48:42.345Z"
+  },
+  "T1560.003": {
+   "name": "Archive via Custom Method",
+   "t": [
+    8
+   ],
+   "rev": "1.0",
+   "modified": "2025-10-24T17:48:26.190Z"
+  },
+  "T1561": {
+   "name": "Disk Wipe",
+   "t": [
+    11
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:27.697Z"
+  },
+  "T1561.001": {
+   "name": "Disk Content Wipe",
+   "t": [
+    11
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:38.983Z"
+  },
+  "T1561.002": {
+   "name": "Disk Structure Wipe",
+   "t": [
+    11
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:22.482Z"
+  },
+  "T1562": {
+   "name": "Impair Defenses",
+   "t": [
+    4
+   ],
+   "rev": "1.7",
+   "modified": "2025-10-24T17:48:41.123Z"
+  },
+  "T1562.001": {
+   "name": "Disable or Modify Tools",
+   "t": [
+    4
+   ],
+   "rev": "1.7",
+   "modified": "2025-10-24T17:49:13.019Z"
+  },
+  "T1562.002": {
+   "name": "Disable Windows Event Logging",
+   "t": [
+    4
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:48:45.425Z"
+  },
+  "T1562.003": {
+   "name": "Impair Command History Logging",
+   "t": [
+    4
+   ],
+   "rev": "2.3",
+   "modified": "2025-10-24T17:49:05.941Z"
+  },
+  "T1562.004": {
+   "name": "Disable or Modify System Firewall",
+   "t": [
+    4
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:47.755Z"
+  },
+  "T1562.006": {
+   "name": "Indicator Blocking",
+   "t": [
+    4
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:48:57.704Z"
+  },
+  "T1562.009": {
+   "name": "Safe Mode Boot",
+   "t": [
+    4
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:33.044Z"
+  },
+  "T1562.010": {
+   "name": "Downgrade Attack",
+   "t": [
+    4
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:02.550Z"
+  },
+  "T1562.011": {
+   "name": "Spoof Security Alerting",
+   "t": [
+    4
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-15T23:12:05.813Z"
+  },
+  "T1563": {
+   "name": "Remote Service Session Hijacking",
+   "t": [
+    7
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:50.118Z"
+  },
+  "T1563.002": {
+   "name": "RDP Hijacking",
+   "t": [
+    7
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:30.049Z"
+  },
+  "T1564": {
+   "name": "Hide Artifacts",
+   "t": [
+    4
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:48:31.407Z"
+  },
+  "T1564.001": {
+   "name": "Hidden Files and Directories",
+   "t": [
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:34.244Z"
+  },
+  "T1564.002": {
+   "name": "Hidden Users",
+   "t": [
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:05.113Z"
+  },
+  "T1564.003": {
+   "name": "Hidden Window",
+   "t": [
+    4
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:49:23.485Z"
+  },
+  "T1564.004": {
+   "name": "NTFS File Attributes",
+   "t": [
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:35.944Z"
+  },
+  "T1564.005": {
+   "name": "Hidden File System",
+   "t": [
+    4
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:29.855Z"
+  },
+  "T1564.006": {
+   "name": "Run Virtual Instance",
+   "t": [
+    4
+   ],
+   "rev": "1.3",
+   "modified": "2025-11-05T15:22:05.269Z"
+  },
+  "T1564.007": {
+   "name": "VBA Stomping",
+   "t": [
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:22.623Z"
+  },
+  "T1564.008": {
+   "name": "Email Hiding Rules",
+   "t": [
+    4
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:48:23.364Z"
+  },
+  "T1564.010": {
+   "name": "Process Argument Spoofing",
+   "t": [
+    4
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:40.325Z"
+  },
+  "T1564.011": {
+   "name": "Ignore Process Interrupts",
+   "t": [
+    4
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-15T22:41:11.807Z"
+  },
+  "T1564.012": {
+   "name": "File/Path Exclusions",
+   "t": [
+    4
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-15T22:35:31.731Z"
+  },
+  "T1565": {
+   "name": "Data Manipulation",
+   "t": [
+    11
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:13.111Z"
+  },
+  "T1565.001": {
+   "name": "Stored Data Manipulation",
+   "t": [
+    11
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:29.225Z"
+  },
+  "T1565.002": {
+   "name": "Transmitted Data Manipulation",
+   "t": [
+    11
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:25.162Z"
+  },
+  "T1565.003": {
+   "name": "Runtime Data Manipulation",
+   "t": [
+    11
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:37.277Z"
+  },
+  "T1566": {
+   "name": "Phishing",
+   "t": [
+    0
+   ],
+   "rev": "2.7",
+   "modified": "2025-10-24T17:49:11.351Z"
+  },
+  "T1566.001": {
+   "name": "Spearphishing Attachment",
+   "t": [
+    0
+   ],
+   "rev": "2.2",
+   "modified": "2025-10-24T17:48:35.522Z"
+  },
+  "T1566.002": {
+   "name": "Spearphishing Link",
+   "t": [
+    0
+   ],
+   "rev": "2.8",
+   "modified": "2025-10-24T17:48:34.123Z"
+  },
+  "T1566.003": {
+   "name": "Spearphishing via Service",
+   "t": [
+    0
+   ],
+   "rev": "2.0",
+   "modified": "2025-10-24T17:49:37.487Z"
+  },
+  "T1566.004": {
+   "name": "Spearphishing Voice",
+   "t": [
+    0
+   ],
+   "rev": "1.2",
+   "modified": "2025-07-02T18:06:37.932Z"
+  },
+  "T1567": {
+   "name": "Exfiltration Over Web Service",
+   "t": [
+    10
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:48:42.061Z"
+  },
+  "T1567.001": {
+   "name": "Exfiltration to Code Repository",
+   "t": [
+    10
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:04.207Z"
+  },
+  "T1567.002": {
+   "name": "Exfiltration to Cloud Storage",
+   "t": [
+    10
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:19.048Z"
+  },
+  "T1567.003": {
+   "name": "Exfiltration to Text Storage Sites",
+   "t": [
+    10
+   ],
+   "rev": "1.1",
+   "modified": "2025-04-15T19:59:01.716Z"
+  },
+  "T1567.004": {
+   "name": "Exfiltration Over Webhook",
+   "t": [
+    10
+   ],
+   "rev": "1.2",
+   "modified": "2025-04-15T19:58:26.901Z"
+  },
+  "T1568": {
+   "name": "Dynamic Resolution",
+   "t": [
+    9
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:00.128Z"
+  },
+  "T1568.001": {
+   "name": "Fast Flux DNS",
+   "t": [
+    9
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:33.501Z"
+  },
+  "T1568.002": {
+   "name": "Domain Generation Algorithms",
+   "t": [
+    9
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:25.458Z"
+  },
+  "T1568.003": {
+   "name": "DNS Calculation",
+   "t": [
+    9
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:03.093Z"
+  },
+  "T1569": {
+   "name": "System Services",
+   "t": [
+    1
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:49:25.548Z"
+  },
+  "T1569.002": {
+   "name": "Service Execution",
+   "t": [
+    1
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:35.506Z"
+  },
+  "T1570": {
+   "name": "Lateral Tool Transfer",
+   "t": [
+    7
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:49:19.137Z"
+  },
+  "T1571": {
+   "name": "Non-Standard Port",
+   "t": [
+    9
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:14.187Z"
+  },
+  "T1572": {
+   "name": "Protocol Tunneling",
+   "t": [
+    9
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:45.888Z"
+  },
+  "T1573": {
+   "name": "Encrypted Channel",
+   "t": [
+    9
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:17.042Z"
+  },
+  "T1573.001": {
+   "name": "Symmetric Cryptography",
+   "t": [
+    9
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:32.429Z"
+  },
+  "T1573.002": {
+   "name": "Asymmetric Cryptography",
+   "t": [
+    9
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:18.961Z"
+  },
+  "T1574": {
+   "name": "Hijack Execution Flow",
+   "t": [
+    2,
+    3,
+    4
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:49:13.820Z"
+  },
+  "T1574.001": {
+   "name": "DLL",
+   "t": [
+    2,
+    3,
+    4
+   ],
+   "rev": "2.1",
+   "modified": "2025-11-06T17:52:37.747Z"
+  },
+  "T1574.005": {
+   "name": "Executable Installer File Permissions Weakness",
+   "t": [
+    2,
+    3,
+    4
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:56.875Z"
+  },
+  "T1574.007": {
+   "name": "Path Interception by PATH Environment Variable",
+   "t": [
+    2,
+    3,
+    4
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:48:22.736Z"
+  },
+  "T1574.008": {
+   "name": "Path Interception by Search Order Hijacking",
+   "t": [
+    2,
+    3,
+    4
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:49.665Z"
+  },
+  "T1574.009": {
+   "name": "Path Interception by Unquoted Path",
+   "t": [
+    2,
+    3,
+    4
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:19.228Z"
+  },
+  "T1574.010": {
+   "name": "Services File Permissions Weakness",
+   "t": [
+    2,
+    3,
+    4
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:09.575Z"
+  },
+  "T1574.011": {
+   "name": "Services Registry Permissions Weakness",
+   "t": [
+    2,
+    3,
+    4
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:27.075Z"
+  },
+  "T1574.012": {
+   "name": "COR_PROFILER",
+   "t": [
+    2,
+    3,
+    4
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:40.510Z"
+  },
+  "T1574.013": {
+   "name": "KernelCallbackTable",
+   "t": [
+    2,
+    3,
+    4
+   ],
+   "rev": "1.0",
+   "modified": "2025-10-24T17:49:11.077Z"
+  },
+  "T1574.014": {
+   "name": "AppDomainManager",
+   "t": [
+    2,
+    3,
+    4
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-15T21:48:08.401Z"
+  },
+  "T1606": {
+   "name": "Forge Web Credentials",
+   "t": [
+    5
+   ],
+   "rev": "1.5",
+   "modified": "2025-10-24T17:49:07.201Z"
+  },
+  "T1606.001": {
+   "name": "Web Cookies",
+   "t": [
+    5
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:04.036Z"
+  },
+  "T1606.002": {
+   "name": "SAML Tokens",
+   "t": [
+    5
+   ],
+   "rev": "1.4",
+   "modified": "2025-10-24T17:48:30.302Z"
+  },
+  "T1611": {
+   "name": "Escape to Host",
+   "t": [
+    3
+   ],
+   "rev": "1.6",
+   "modified": "2025-10-24T17:48:44.317Z"
+  },
+  "T1614": {
+   "name": "System Location Discovery",
+   "t": [
+    6
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:22.536Z"
+  },
+  "T1614.001": {
+   "name": "System Language Discovery",
+   "t": [
+    6
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:20.039Z"
+  },
+  "T1615": {
+   "name": "Group Policy Discovery",
+   "t": [
+    6
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:48:28.148Z"
+  },
+  "T1620": {
+   "name": "Reflective Code Loading",
+   "t": [
+    4
+   ],
+   "rev": "1.3",
+   "modified": "2025-10-24T17:48:44.030Z"
+  },
+  "T1621": {
+   "name": "Multi-Factor Authentication Request Generation",
+   "t": [
+    5
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-24T17:49:07.399Z"
+  },
+  "T1622": {
+   "name": "Debugger Evasion",
+   "t": [
+    4,
+    6
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:32.196Z"
+  },
+  "T1649": {
+   "name": "Steal or Forge Authentication Certificates",
+   "t": [
+    5
+   ],
+   "rev": "1.2",
+   "modified": "2025-04-15T23:12:50.646Z"
+  },
+  "T1652": {
+   "name": "Device Driver Discovery",
+   "t": [
+    6
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-15T22:17:22.391Z"
+  },
+  "T1653": {
+   "name": "Power Settings",
+   "t": [
+    2
+   ],
+   "rev": "1.1",
+   "modified": "2025-10-24T17:49:33.435Z"
+  },
+  "T1654": {
+   "name": "Log Enumeration",
+   "t": [
+    6
+   ],
+   "rev": "1.2",
+   "modified": "2025-04-15T19:58:48.705Z"
+  },
+  "T1656": {
+   "name": "Impersonation",
+   "t": [
+    4
+   ],
+   "rev": "1.1",
+   "modified": "2025-04-15T22:41:31.140Z"
+  },
+  "T1657": {
+   "name": "Financial Theft",
+   "t": [
+    11
+   ],
+   "rev": "1.2",
+   "modified": "2025-04-15T22:36:03.465Z"
+  },
+  "T1659": {
+   "name": "Content Injection",
+   "t": [
+    0,
+    9
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-15T22:10:29.343Z"
+  },
+  "T1665": {
+   "name": "Hide Infrastructure",
+   "t": [
+    9
+   ],
+   "rev": "1.2",
+   "modified": "2025-10-22T03:57:22.646Z"
+  },
+  "T1667": {
+   "name": "Email Bombing",
+   "t": [
+    11
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-15T19:59:03.350Z"
+  },
+  "T1668": {
+   "name": "Exclusive Control",
+   "t": [
+    2
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-15T19:59:14.622Z"
+  },
+  "T1669": {
+   "name": "Wi-Fi Networks",
+   "t": [
+    0
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-15T19:59:24.690Z"
+  },
+  "T1672": {
+   "name": "Email Spoofing",
+   "t": [
+    4
+   ],
+   "rev": "1.1",
+   "modified": "2025-09-24T21:03:46.869Z"
+  },
+  "T1673": {
+   "name": "Virtual Machine Discovery",
+   "t": [
+    6
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-15T21:24:32.155Z"
+  },
+  "T1674": {
+   "name": "Input Injection",
+   "t": [
+    1
+   ],
+   "rev": "1.0",
+   "modified": "2025-04-15T19:58:36.409Z"
+  },
+  "T1678": {
+   "name": "Delay Execution",
+   "t": [
+    4
+   ],
+   "rev": "1.0",
+   "modified": "2025-10-21T23:58:09.956Z"
+  },
+  "T1679": {
+   "name": "Selective Exclusion",
+   "t": [
+    4
+   ],
+   "rev": "1.0",
+   "modified": "2025-10-22T03:50:30.406Z"
+  },
+  "T1680": {
+   "name": "Local Storage Discovery",
+   "t": [
+    6
+   ],
+   "rev": "1.0",
+   "modified": "2025-10-22T02:09:54.940Z"
+  }
+ },
+ "status": {
+  "T1002": "Revoked",
+  "T1004": "Revoked",
+  "T1009": "Revoked",
+  "T1013": "Revoked",
+  "T1015": "Revoked",
+  "T1017": "Revoked",
+  "T1019": "Revoked",
+  "T1022": "Revoked",
+  "T1023": "Revoked",
+  "T1024": "Revoked",
+  "T1026": "Deprecated",
+  "T1028": "Revoked",
+  "T1031": "Revoked",
+  "T1032": "Revoked",
+  "T1034": "Deprecated",
+  "T1035": "Revoked",
+  "T1038": "Revoked",
+  "T1042": "Revoked",
+  "T1043": "Deprecated",
+  "T1044": "Revoked",
+  "T1045": "Revoked",
+  "T1050": "Revoked",
+  "T1051": "Deprecated",
+  "T1053.001": "Revoked",
+  "T1053.004": "Deprecated",
+  "T1054": "Revoked",
+  "T1058": "Revoked",
+  "T1060": "Revoked",
+  "T1061": "Deprecated",
+  "T1062": "Deprecated",
+  "T1063": "Revoked",
+  "T1064": "Deprecated",
+  "T1065": "Revoked",
+  "T1066": "Revoked",
+  "T1067": "Revoked",
+  "T1073": "Revoked",
+  "T1075": "Revoked",
+  "T1076": "Revoked",
+  "T1077": "Revoked",
+  "T1079": "Revoked",
+  "T1081": "Revoked",
+  "T1084": "Revoked",
+  "T1085": "Revoked",
+  "T1086": "Revoked",
+  "T1088": "Revoked",
+  "T1089": "Revoked",
+  "T1093": "Revoked",
+  "T1094": "Revoked",
+  "T1096": "Revoked",
+  "T1097": "Revoked",
+  "T1099": "Revoked",
+  "T1100": "Revoked",
+  "T1101": "Revoked",
+  "T1103": "Revoked",
+  "T1107": "Revoked",
+  "T1108": "Deprecated",
+  "T1109": "Revoked",
+  "T1116": "Revoked",
+  "T1117": "Revoked",
+  "T1118": "Revoked",
+  "T1121": "Revoked",
+  "T1122": "Revoked",
+  "T1126": "Revoked",
+  "T1128": "Revoked",
+  "T1130": "Revoked",
+  "T1131": "Revoked",
+  "T1138": "Revoked",
+  "T1139": "Revoked",
+  "T1141": "Revoked",
+  "T1142": "Revoked",
+  "T1143": "Revoked",
+  "T1144": "Revoked",
+  "T1145": "Revoked",
+  "T1146": "Revoked",
+  "T1147": "Revoked",
+  "T1148": "Revoked",
+  "T1149": "Deprecated",
+  "T1150": "Revoked",
+  "T1151": "Revoked",
+  "T1152": "Revoked",
+  "T1153": "Deprecated",
+  "T1154": "Revoked",
+  "T1155": "Revoked",
+  "T1156": "Revoked",
+  "T1157": "Revoked",
+  "T1158": "Revoked",
+  "T1159": "Revoked",
+  "T1160": "Revoked",
+  "T1161": "Revoked",
+  "T1162": "Revoked",
+  "T1163": "Revoked",
+  "T1164": "Revoked",
+  "T1165": "Revoked",
+  "T1166": "Revoked",
+  "T1167": "Revoked",
+  "T1168": "Revoked",
+  "T1169": "Revoked",
+  "T1170": "Revoked",
+  "T1171": "Revoked",
+  "T1172": "Revoked",
+  "T1173": "Revoked",
+  "T1174": "Revoked",
+  "T1175": "Deprecated",
+  "T1177": "Revoked",
+  "T1178": "Revoked",
+  "T1179": "Revoked",
+  "T1180": "Revoked",
+  "T1181": "Revoked",
+  "T1182": "Revoked",
+  "T1183": "Revoked",
+  "T1184": "Revoked",
+  "T1186": "Revoked",
+  "T1188": "Revoked",
+  "T1191": "Revoked",
+  "T1192": "Revoked",
+  "T1193": "Revoked",
+  "T1194": "Revoked",
+  "T1196": "Revoked",
+  "T1198": "Revoked",
+  "T1206": "Revoked",
+  "T1208": "Revoked",
+  "T1209": "Revoked",
+  "T1214": "Revoked",
+  "T1215": "Revoked",
+  "T1223": "Revoked",
+  "T1483": "Revoked",
+  "T1487": "Revoked",
+  "T1488": "Revoked",
+  "T1492": "Revoked",
+  "T1493": "Revoked",
+  "T1494": "Revoked",
+  "T1500": "Revoked",
+  "T1501": "Revoked",
+  "T1502": "Revoked",
+  "T1503": "Revoked",
+  "T1504": "Revoked",
+  "T1506": "Revoked",
+  "T1514": "Revoked",
+  "T1519": "Revoked",
+  "T1522": "Revoked",
+  "T1527": "Revoked",
+  "T1536": "Revoked",
+  "T1547.011": "Revoked",
+  "T1574.002": "Revoked"
+ },
+ "replacements": {
+  "T1002": [
+   "T1560"
+  ],
+  "T1004": [
+   "T1547.004"
+  ],
+  "T1009": [
+   "T1027.001"
+  ],
+  "T1013": [
+   "T1547.010"
+  ],
+  "T1015": [
+   "T1546.008"
+  ],
+  "T1017": [
+   "T1072"
+  ],
+  "T1019": [
+   "T1542.001"
+  ],
+  "T1022": [
+   "T1560"
+  ],
+  "T1023": [
+   "T1547.009"
+  ],
+  "T1024": [
+   "T1573"
+  ],
+  "T1028": [
+   "T1021.006"
+  ],
+  "T1031": [
+   "T1543.003"
+  ],
+  "T1032": [
+   "T1573"
+  ],
+  "T1035": [
+   "T1569.002"
+  ],
+  "T1038": [
+   "T1574.001"
+  ],
+  "T1042": [
+   "T1546.001"
+  ],
+  "T1044": [
+   "T1574.010"
+  ],
+  "T1045": [
+   "T1027.002"
+  ],
+  "T1050": [
+   "T1543.003"
+  ],
+  "T1053.001": [
+   "T1053.002"
+  ],
+  "T1054": [
+   "T1562.006"
+  ],
+  "T1058": [
+   "T1574.011"
+  ],
+  "T1060": [
+   "T1547.001"
+  ],
+  "T1063": [
+   "T1518.001"
+  ],
+  "T1065": [
+   "T1571"
+  ],
+  "T1066": [
+   "T1027.005"
+  ],
+  "T1067": [
+   "T1542.003"
+  ],
+  "T1073": [
+   "T1574.002"
+  ],
+  "T1075": [
+   "T1550.002"
+  ],
+  "T1076": [
+   "T1021.001"
+  ],
+  "T1077": [
+   "T1021.002"
+  ],
+  "T1079": [
+   "T1573"
+  ],
+  "T1081": [
+   "T1552.001"
+  ],
+  "T1084": [
+   "T1546.003"
+  ],
+  "T1085": [
+   "T1218.011"
+  ],
+  "T1086": [
+   "T1059.001"
+  ],
+  "T1088": [
+   "T1548.002"
+  ],
+  "T1089": [
+   "T1562.001"
+  ],
+  "T1093": [
+   "T1055.012"
+  ],
+  "T1094": [
+   "T1095"
+  ],
+  "T1096": [
+   "T1564.004"
+  ],
+  "T1097": [
+   "T1550.003"
+  ],
+  "T1099": [
+   "T1070.006"
+  ],
+  "T1100": [
+   "T1505.003"
+  ],
+  "T1101": [
+   "T1547.005"
+  ],
+  "T1103": [
+   "T1546.010"
+  ],
+  "T1107": [
+   "T1070.004"
+  ],
+  "T1109": [
+   "T1542.002"
+  ],
+  "T1116": [
+   "T1553.002"
+  ],
+  "T1117": [
+   "T1218.010"
+  ],
+  "T1118": [
+   "T1218.004"
+  ],
+  "T1121": [
+   "T1218.009"
+  ],
+  "T1122": [
+   "T1546.015"
+  ],
+  "T1126": [
+   "T1070.005"
+  ],
+  "T1128": [
+   "T1546.007"
+  ],
+  "T1130": [
+   "T1553.004"
+  ],
+  "T1131": [
+   "T1547.002"
+  ],
+  "T1138": [
+   "T1546.011"
+  ],
+  "T1139": [
+   "T1552.003"
+  ],
+  "T1141": [
+   "T1056.002"
+  ],
+  "T1142": [
+   "T1555.001"
+  ],
+  "T1143": [
+   "T1564.003"
+  ],
+  "T1144": [
+   "T1553.001"
+  ],
+  "T1145": [
+   "T1552.004"
+  ],
+  "T1146": [
+   "T1070.003"
+  ],
+  "T1147": [
+   "T1564.002"
+  ],
+  "T1148": [
+   "T1562.003"
+  ],
+  "T1150": [
+   "T1547.011"
+  ],
+  "T1151": [
+   "T1036.006"
+  ],
+  "T1152": [
+   "T1569.001"
+  ],
+  "T1154": [
+   "T1546.005"
+  ],
+  "T1155": [
+   "T1059.002"
+  ],
+  "T1156": [
+   "T1546.004"
+  ],
+  "T1157": [
+   "T1574.004"
+  ],
+  "T1158": [
+   "T1564.001"
+  ],
+  "T1159": [
+   "T1543.001"
+  ],
+  "T1160": [
+   "T1543.004"
+  ],
+  "T1161": [
+   "T1546.006"
+  ],
+  "T1162": [
+   "T1547.011"
+  ],
+  "T1163": [
+   "T1037.004"
+  ],
+  "T1164": [
+   "T1547.007"
+  ],
+  "T1165": [
+   "T1037.005"
+  ],
+  "T1166": [
+   "T1548.001"
+  ],
+  "T1167": [
+   "T1555.002"
+  ],
+  "T1168": [
+   "T1053"
+  ],
+  "T1169": [
+   "T1548.003"
+  ],
+  "T1170": [
+   "T1218.005"
+  ],
+  "T1171": [
+   "T1557.001"
+  ],
+  "T1172": [
+   "T1090.004"
+  ],
+  "T1173": [
+   "T1559.002"
+  ],
+  "T1174": [
+   "T1556.002"
+  ],
+  "T1177": [
+   "T1547.008"
+  ],
+  "T1178": [
+   "T1134.005"
+  ],
+  "T1179": [
+   "T1056.004"
+  ],
+  "T1180": [
+   "T1546.002"
+  ],
+  "T1181": [
+   "T1055.011"
+  ],
+  "T1182": [
+   "T1546.009"
+  ],
+  "T1183": [
+   "T1546.012"
+  ],
+  "T1184": [
+   "T1563.001"
+  ],
+  "T1186": [
+   "T1055.013"
+  ],
+  "T1188": [
+   "T1090.003"
+  ],
+  "T1191": [
+   "T1218.003"
+  ],
+  "T1192": [
+   "T1566.002"
+  ],
+  "T1193": [
+   "T1566.001"
+  ],
+  "T1194": [
+   "T1566.003"
+  ],
+  "T1196": [
+   "T1218.002"
+  ],
+  "T1198": [
+   "T1553.003"
+  ],
+  "T1206": [
+   "T1548.003"
+  ],
+  "T1208": [
+   "T1558.003"
+  ],
+  "T1209": [
+   "T1547.003"
+  ],
+  "T1214": [
+   "T1552.002"
+  ],
+  "T1215": [
+   "T1547.006"
+  ],
+  "T1223": [
+   "T1218.001"
+  ],
+  "T1483": [
+   "T1568.002"
+  ],
+  "T1487": [
+   "T1561.002"
+  ],
+  "T1488": [
+   "T1561.001"
+  ],
+  "T1492": [
+   "T1565.001"
+  ],
+  "T1493": [
+   "T1565.002"
+  ],
+  "T1494": [
+   "T1565.003"
+  ],
+  "T1500": [
+   "T1027.004"
+  ],
+  "T1501": [
+   "T1543.002"
+  ],
+  "T1502": [
+   "T1134.004"
+  ],
+  "T1503": [
+   "T1555.003"
+  ],
+  "T1504": [
+   "T1546.013"
+  ],
+  "T1506": [
+   "T1550.004"
+  ],
+  "T1514": [
+   "T1548.004"
+  ],
+  "T1519": [
+   "T1546.014"
+  ],
+  "T1522": [
+   "T1552.005"
+  ],
+  "T1527": [
+   "T1550.001"
+  ],
+  "T1536": [
+   "T1578.004"
+  ],
+  "T1547.011": [
+   "T1647"
+  ],
+  "T1574.002": [
+   "T1574.001"
+  ]
+ }
+}

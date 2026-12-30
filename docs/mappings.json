@@ -1,0 +1,2107 @@
+[
+  {
+    "technique_id": "T1204.002",
+    "artifact": "Process creation",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1059.001",
+    "artifact": "Process creation",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1059.003",
+    "artifact": "Process creation",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1053.005",
+    "artifact": "Process creation",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1047",
+    "artifact": "Process creation",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1569.002",
+    "artifact": "Process creation",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1547.001",
+    "artifact": "Process creation",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1543.003",
+    "artifact": "Process creation",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1136.001",
+    "artifact": "Process creation",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1112",
+    "artifact": "Process creation",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1070.001",
+    "artifact": "Process creation",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1070.004",
+    "artifact": "Process creation",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1562.001",
+    "artifact": "Process creation",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1218.011",
+    "artifact": "Process creation",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1003.001",
+    "artifact": "Process creation",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1003.002",
+    "artifact": "Process creation",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1087.001",
+    "artifact": "Process creation",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1083",
+    "artifact": "Process creation",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1016",
+    "artifact": "Process creation",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1021.006",
+    "artifact": "Process creation",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1560.001",
+    "artifact": "Process creation",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1074.001",
+    "artifact": "Process creation",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "Process creation",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1490",
+    "artifact": "Process creation",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "Sysmon",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1059.001",
+    "artifact": "Sysmon",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1059.003",
+    "artifact": "Sysmon",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1047",
+    "artifact": "Sysmon",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1569.002",
+    "artifact": "Sysmon",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1547.001",
+    "artifact": "Sysmon",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1543.003",
+    "artifact": "Sysmon",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1546.003",
+    "artifact": "Sysmon",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1112",
+    "artifact": "Sysmon",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1070.004",
+    "artifact": "Sysmon",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1218.011",
+    "artifact": "Sysmon",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1003.001",
+    "artifact": "Sysmon",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1003.002",
+    "artifact": "Sysmon",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1087.001",
+    "artifact": "Sysmon",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1083",
+    "artifact": "Sysmon",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1016",
+    "artifact": "Sysmon",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1021.002",
+    "artifact": "Sysmon",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1021.006",
+    "artifact": "Sysmon",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1560.001",
+    "artifact": "Sysmon",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1074.001",
+    "artifact": "Sysmon",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "Sysmon",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1071.001",
+    "artifact": "Sysmon",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1071.004",
+    "artifact": "Sysmon",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1486",
+    "artifact": "Sysmon",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1490",
+    "artifact": "Sysmon",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1059.001",
+    "artifact": "PowerShell script blocks",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1053.005",
+    "artifact": "PowerShell script blocks",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1047",
+    "artifact": "PowerShell script blocks",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1547.001",
+    "artifact": "PowerShell script blocks",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1543.003",
+    "artifact": "PowerShell script blocks",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1546.003",
+    "artifact": "PowerShell script blocks",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1136.001",
+    "artifact": "PowerShell script blocks",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1112",
+    "artifact": "PowerShell script blocks",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1070.001",
+    "artifact": "PowerShell script blocks",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1070.004",
+    "artifact": "PowerShell script blocks",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1562.001",
+    "artifact": "PowerShell script blocks",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1003.001",
+    "artifact": "PowerShell script blocks",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1003.002",
+    "artifact": "PowerShell script blocks",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1087.001",
+    "artifact": "PowerShell script blocks",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1083",
+    "artifact": "PowerShell script blocks",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1016",
+    "artifact": "PowerShell script blocks",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1021.006",
+    "artifact": "PowerShell script blocks",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1005",
+    "artifact": "PowerShell script blocks",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1560.001",
+    "artifact": "PowerShell script blocks",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1074.001",
+    "artifact": "PowerShell script blocks",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "PowerShell script blocks",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1567.002",
+    "artifact": "PowerShell script blocks",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1490",
+    "artifact": "PowerShell script blocks",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1053.005",
+    "artifact": "Task Scheduler",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1569.002",
+    "artifact": "Service installation",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1543.003",
+    "artifact": "Service installation",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1078.003",
+    "artifact": "Authentication",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1021.001",
+    "artifact": "Authentication",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1021.002",
+    "artifact": "Authentication",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1021.006",
+    "artifact": "Authentication",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1021.001",
+    "artifact": "RDP sessions",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1021.002",
+    "artifact": "SMB share auditing",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1005",
+    "artifact": "SMB share auditing",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1074.001",
+    "artifact": "SMB share auditing",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1021.006",
+    "artifact": "WinRM",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1047",
+    "artifact": "WMI Activity",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1546.003",
+    "artifact": "WMI Activity",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1136.001",
+    "artifact": "Account creation",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1070.001",
+    "artifact": "Log clearing",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "Defender",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1562.001",
+    "artifact": "Defender",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1003.001",
+    "artifact": "Defender",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1486",
+    "artifact": "Defender",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1547.001",
+    "artifact": "Object access",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1112",
+    "artifact": "Object access",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1070.004",
+    "artifact": "Object access",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1003.002",
+    "artifact": "Object access",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1005",
+    "artifact": "Object access",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1074.001",
+    "artifact": "Object access",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1052.001",
+    "artifact": "Object access",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1486",
+    "artifact": "Object access",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1547.001",
+    "artifact": "Run & RunOnce",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1112",
+    "artifact": "Run & RunOnce",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1569.002",
+    "artifact": "Services",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1543.003",
+    "artifact": "Services",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1112",
+    "artifact": "Services",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1053.005",
+    "artifact": "TaskCache",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1112",
+    "artifact": "TaskCache",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "UserAssist",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1059.001",
+    "artifact": "UserAssist",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1059.003",
+    "artifact": "UserAssist",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1560.001",
+    "artifact": "UserAssist",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1059.001",
+    "artifact": "RunMRU",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1059.003",
+    "artifact": "RunMRU",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1218.011",
+    "artifact": "RunMRU",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1021.001",
+    "artifact": "RunMRU",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1052.001",
+    "artifact": "USBSTOR",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1021.001",
+    "artifact": "RDP client history",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1083",
+    "artifact": "ShellBags",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1074.001",
+    "artifact": "ShellBags",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1052.001",
+    "artifact": "ShellBags",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "BAM / DAM",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1059.001",
+    "artifact": "BAM / DAM",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1059.003",
+    "artifact": "BAM / DAM",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1218.011",
+    "artifact": "BAM / DAM",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1560.001",
+    "artifact": "BAM / DAM",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1078.003",
+    "artifact": "SAM hive",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1136.001",
+    "artifact": "SAM hive",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "Prefetch",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1059.001",
+    "artifact": "Prefetch",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1059.003",
+    "artifact": "Prefetch",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1047",
+    "artifact": "Prefetch",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1218.011",
+    "artifact": "Prefetch",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1016",
+    "artifact": "Prefetch",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1560.001",
+    "artifact": "Prefetch",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1490",
+    "artifact": "Prefetch",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1547.001",
+    "artifact": "Startup folders",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1053.005",
+    "artifact": "Task definitions",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1059.001",
+    "artifact": "PSReadLine history",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1047",
+    "artifact": "PSReadLine history",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1112",
+    "artifact": "PSReadLine history",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1087.001",
+    "artifact": "PSReadLine history",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1083",
+    "artifact": "PSReadLine history",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1016",
+    "artifact": "PSReadLine history",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1021.006",
+    "artifact": "PSReadLine history",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1560.001",
+    "artifact": "PSReadLine history",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "PSReadLine history",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1490",
+    "artifact": "PSReadLine history",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1074.001",
+    "artifact": "OneDrive sync logs",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "OneDrive sync logs",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1567.002",
+    "artifact": "OneDrive sync logs",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1566.001",
+    "artifact": "Email stores",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1566.002",
+    "artifact": "Email stores",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "Email stores",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "LNK files",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1021.002",
+    "artifact": "LNK files",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1005",
+    "artifact": "LNK files",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1052.001",
+    "artifact": "LNK files",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1547.009",
+    "artifact": "LNK files",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "Jump Lists",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1021.001",
+    "artifact": "Jump Lists",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1005",
+    "artifact": "Jump Lists",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1052.001",
+    "artifact": "Jump Lists",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1070.004",
+    "artifact": "Recycle Bin",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1021.001",
+    "artifact": "Firewall log",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1021.002",
+    "artifact": "Firewall log",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1021.006",
+    "artifact": "Firewall log",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "Firewall log",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1071.001",
+    "artifact": "Firewall log",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1567.002",
+    "artifact": "Firewall log",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1566.001",
+    "artifact": "$MFT",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "$MFT",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1053.005",
+    "artifact": "$MFT",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1547.001",
+    "artifact": "$MFT",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1070.004",
+    "artifact": "$MFT",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1003.001",
+    "artifact": "$MFT",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1003.002",
+    "artifact": "$MFT",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1560.001",
+    "artifact": "$MFT",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1074.001",
+    "artifact": "$MFT",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "$MFT",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1052.001",
+    "artifact": "$MFT",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1486",
+    "artifact": "$MFT",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1053.005",
+    "artifact": "$UsnJrnl",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1547.001",
+    "artifact": "$UsnJrnl",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1070.004",
+    "artifact": "$UsnJrnl",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1003.001",
+    "artifact": "$UsnJrnl",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1003.002",
+    "artifact": "$UsnJrnl",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1560.001",
+    "artifact": "$UsnJrnl",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1074.001",
+    "artifact": "$UsnJrnl",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "$UsnJrnl",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1052.001",
+    "artifact": "$UsnJrnl",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1486",
+    "artifact": "$UsnJrnl",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1070.004",
+    "artifact": "$LogFile",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1074.001",
+    "artifact": "$LogFile",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1486",
+    "artifact": "$LogFile",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1566.001",
+    "artifact": "Zone.Identifier",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1566.002",
+    "artifact": "Zone.Identifier",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "Zone.Identifier",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "Zone.Identifier",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1566.002",
+    "artifact": "Browser history",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "Browser history",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "Browser history",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1071.001",
+    "artifact": "Browser history",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1567.002",
+    "artifact": "Browser history",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "SRUM",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1071.001",
+    "artifact": "SRUM",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1567.002",
+    "artifact": "SRUM",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1005",
+    "artifact": "OneDrive sync database",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1074.001",
+    "artifact": "OneDrive sync database",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1567.002",
+    "artifact": "OneDrive sync database",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "BITS jobs",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1197",
+    "artifact": "BITS jobs",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1546.003",
+    "artifact": "WMI repository",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1059.001",
+    "artifact": "Physical memory",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1059.003",
+    "artifact": "Physical memory",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1047",
+    "artifact": "Physical memory",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1569.002",
+    "artifact": "Physical memory",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1218.011",
+    "artifact": "Physical memory",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1003.001",
+    "artifact": "Physical memory",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1021.001",
+    "artifact": "Physical memory",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1021.006",
+    "artifact": "Physical memory",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1560.001",
+    "artifact": "Physical memory",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1071.001",
+    "artifact": "Physical memory",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1486",
+    "artifact": "Physical memory",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1003.001",
+    "artifact": "Crash dumps",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1218",
+    "artifact": "AppLocker events",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1059",
+    "artifact": "AppLocker events",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "AppLocker events",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1550.002",
+    "artifact": "NTLM logs",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1021.002",
+    "artifact": "NTLM logs",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1567.002",
+    "artifact": "OneDrive / Google Drive / Dropbox logs",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "OneDrive / Google Drive / Dropbox logs",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1098",
+    "artifact": "SSH authorized keys",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1021",
+    "artifact": "SSH authorized keys",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1484.001",
+    "artifact": "SYSVOL folder",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1037.003",
+    "artifact": "SYSVOL folder",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1552.006",
+    "artifact": "SYSVOL folder",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1547",
+    "artifact": "StartupInfo XML",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1543.003",
+    "artifact": "StartupInfo XML",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1518",
+    "artifact": "AppX packages",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "AppX packages",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1003.003",
+    "artifact": "NTDS EDB logs",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1072",
+    "artifact": "SCCM agent files and logs",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1059.001",
+    "artifact": "Script files",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1059.003",
+    "artifact": "Script files",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1059.005",
+    "artifact": "Script files",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1059.006",
+    "artifact": "Script files",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1562.004",
+    "artifact": "FirewallPolicy",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1559",
+    "artifact": "Named pipe events",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1021.002",
+    "artifact": "Named pipe events",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "Executables in specific directories",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1036",
+    "artifact": "Executables in specific directories",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1074.001",
+    "artifact": "Executables in specific directories",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1546.003",
+    "artifact": "WMI MOF files",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1047",
+    "artifact": "WMI MOF files",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1133",
+    "artifact": "VPN agent logs",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1078",
+    "artifact": "VPN agent logs",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1078",
+    "artifact": "Netlogon log",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1021",
+    "artifact": "Netlogon log",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1565.001",
+    "artifact": "DNS hosts file",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1562.001",
+    "artifact": "DNS hosts file",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1190",
+    "artifact": "Web access logs",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1505.003",
+    "artifact": "Web access logs",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1005",
+    "artifact": "Office cache and saved documents",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "Office cache and saved documents",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1074.001",
+    "artifact": "Office cache and saved documents",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1566.002",
+    "artifact": "TypedURLs",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "TypedURLs",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1484.001",
+    "artifact": "Group Policy files and logs",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1615",
+    "artifact": "Group Policy files and logs",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1059.001",
+    "artifact": "AMSI logs",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1059.005",
+    "artifact": "AMSI logs",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1562.001",
+    "artifact": "AMSI logs",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1133",
+    "artifact": "Web Application Proxy logs",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1190",
+    "artifact": "Web Application Proxy logs",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1564.006",
+    "artifact": "Virtualization application files and logs",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1673",
+    "artifact": "Virtualization application files and logs",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "WinGet activity",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1518",
+    "artifact": "WinGet activity",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "INetCache / CryptnetUrlCache",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1071.001",
+    "artifact": "INetCache / CryptnetUrlCache",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1543.003",
+    "artifact": "Windows driver files",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1562.001",
+    "artifact": "Windows driver files",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1490",
+    "artifact": "Volume Shadow Copies",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1070.004",
+    "artifact": "Volume Shadow Copies",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1005",
+    "artifact": "OpenSave / LastVisited MRU",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1074.001",
+    "artifact": "OpenSave / LastVisited MRU",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1567.002",
+    "artifact": "OpenSave / LastVisited MRU",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1569.002",
+    "artifact": "Sysinternals",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1003.001",
+    "artifact": "Sysinternals",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1052.001",
+    "artifact": "USB devices • setup logs and events",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1059",
+    "artifact": "WSL system files and logs",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1564.006",
+    "artifact": "WSL system files and logs",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1021.001",
+    "artifact": "RDP cache and RDP Jump Lists",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1190",
+    "artifact": "IIS log files",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1505.003",
+    "artifact": "IIS log files",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "Explorer FeatureUsage",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1059.001",
+    "artifact": "Explorer FeatureUsage",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1070.004",
+    "artifact": "File History database",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1486",
+    "artifact": "File History database",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1083",
+    "artifact": "TypedPaths",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1039",
+    "artifact": "TypedPaths",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1547",
+    "artifact": "BBI hive",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1074.001",
+    "artifact": "Other specific files",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "Other specific files",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1071.002",
+    "artifact": "Data transfer tool logs",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1567.002",
+    "artifact": "Data transfer tool logs",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "Data transfer tool logs",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "Program Compatibility Assistant (PCA)",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1059.001",
+    "artifact": "Program Compatibility Assistant (PCA)",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1005",
+    "artifact": "RecentDocs",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "RecentDocs",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1071.001",
+    "artifact": "Tracing key",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1219",
+    "artifact": "Tracing key",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1005",
+    "artifact": "OneDrive Microsoft.ListSync.db",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1567.002",
+    "artifact": "OneDrive Microsoft.ListSync.db",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1543.003",
+    "artifact": "DRIVER hive (DRIVERS)",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1005",
+    "artifact": "Office MRU",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "Office MRU",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1078.003",
+    "artifact": "LogonUI",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1070.001",
+    "artifact": "EVT / EVTX files",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1078",
+    "artifact": "EVT / EVTX files",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1059",
+    "artifact": "EVT / EVTX files",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1059",
+    "artifact": "ETW traces (.etl)",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1047",
+    "artifact": "ETW traces (.etl)",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1071.001",
+    "artifact": "ETW traces (.etl)",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "AppCompatCache (ShimCache)",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "AppCompatCache (ShimCache)",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1021",
+    "artifact": "SUM (UAL)",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1078",
+    "artifact": "SUM (UAL)",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1562.010",
+    "artifact": "UpdateStore.db",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1562.010",
+    "artifact": "COMPONENTS hive",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1554",
+    "artifact": "COMPONENTS hive",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1112",
+    "artifact": "Other relevant registry keys",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1012",
+    "artifact": "Other relevant registry keys",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1562.001",
+    "artifact": "AV log files",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1486",
+    "artifact": "AV log files",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1071.004",
+    "artifact": "DNS client and server logs",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1071.001",
+    "artifact": "DNS client and server logs",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "Amcache.hve",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "Amcache.hve",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1518",
+    "artifact": "Amcache.hve",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1005",
+    "artifact": "Recall database ukg.db",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1113",
+    "artifact": "Recall database ukg.db",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "IconCache.db",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "IconCache.db",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1566.002",
+    "artifact": "Windows notification database",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1204.001",
+    "artifact": "Windows notification database",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "Syscache.hve",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "Syscache.hve",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1112",
+    "artifact": "SOFTWARE hive",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1547.001",
+    "artifact": "SOFTWARE hive",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1518",
+    "artifact": "SOFTWARE hive",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1546.001",
+    "artifact": "ApplicationAssociationToasts",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1566.002",
+    "artifact": "Chat and call history",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1204.001",
+    "artifact": "Chat and call history",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1005",
+    "artifact": "Chat and call history",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "RecentFileCache.bcf",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "RecentFileCache.bcf",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1105",
+    "artifact": "MUICache",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "MUICache",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "RecentApps",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1059.001",
+    "artifact": "RecentApps",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1005",
+    "artifact": "ActivitiesCache.db",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "ActivitiesCache.db",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1546.011",
+    "artifact": "Application compatibility database (SDB)",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1005",
+    "artifact": "ThumbCache",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1074.001",
+    "artifact": "ThumbCache",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1112",
+    "artifact": "Registry transaction files",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1547.001",
+    "artifact": "Registry transaction files",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1543.003",
+    "artifact": "Registry transaction files",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1543.003",
+    "artifact": "SYSTEM hive",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1112",
+    "artifact": "SYSTEM hive",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1003.002",
+    "artifact": "SYSTEM hive",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1546.001",
+    "artifact": "FileExts",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1219.002",
+    "artifact": "RMM / RAT logs",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1133",
+    "artifact": "RMM / RAT logs",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1047",
+    "artifact": "Windows RPC firewall logs",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1021",
+    "artifact": "Windows RPC firewall logs",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1005",
+    "artifact": "Windows Search index (Windows.edb)",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1074.001",
+    "artifact": "Windows Search index (Windows.edb)",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1070.004",
+    "artifact": "Windows Search index (Windows.edb)",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1059",
+    "artifact": "EventTranscript.db",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "EventTranscript.db",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1083",
+    "artifact": "Search history (WordWheelQuery)",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1005",
+    "artifact": "Search history (WordWheelQuery)",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1562.001",
+    "artifact": "ELAM hive",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1003.004",
+    "artifact": "SECURITY hive",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1003.005",
+    "artifact": "SECURITY hive",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1083",
+    "artifact": "FirstFolder",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1070.004",
+    "artifact": "$T transactional metadata",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1565.001",
+    "artifact": "$T transactional metadata",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1070.004",
+    "artifact": "$I30 directory indexes",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1074.001",
+    "artifact": "$I30 directory indexes",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1059.001",
+    "artifact": "Pagefile",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1005",
+    "artifact": "Pagefile",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1059.001",
+    "artifact": "Hiberfile",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1021.001",
+    "artifact": "Hiberfile",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1112",
+    "artifact": "DEFAULT hive",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1547",
+    "artifact": "DEFAULT hive",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1112",
+    "artifact": "NTUSER.DAT",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1547.001",
+    "artifact": "NTUSER.DAT",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1005",
+    "artifact": "NTUSER.DAT",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1112",
+    "artifact": "App Paths",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1574",
+    "artifact": "App Paths",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1546.003",
+    "artifact": "WMI consumer created",
+    "strength": "Direct"
+  },
+  {
+    "technique_id": "T1547.001",
+    "artifact": "Microsoft-Windows-Shell-Core/Operational",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1204.002",
+    "artifact": "Microsoft-Windows-Shell-Core/Operational",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1222.001",
+    "artifact": "$SDS security descriptors",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1542.003",
+    "artifact": "$Boot",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1561.002",
+    "artifact": "$Boot",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1003.001",
+    "artifact": "WER dumps",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1203",
+    "artifact": "WER dumps",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1005",
+    "artifact": "Swapfile",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1562.001",
+    "artifact": "Minidump files",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1203",
+    "artifact": "Minidump files",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1112",
+    "artifact": "userdiff hive",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1546.015",
+    "artifact": "UsrClass.dat",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1546.001",
+    "artifact": "UsrClass.dat",
+    "strength": "Supporting"
+  },
+  {
+    "technique_id": "T1083",
+    "artifact": "UsrClass.dat",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1518",
+    "artifact": "Uninstall",
+    "strength": "Context"
+  },
+  {
+    "technique_id": "T1219.002",
+    "artifact": "Uninstall",
+    "strength": "Context"
+  }
+]
