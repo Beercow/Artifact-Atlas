@@ -2,12 +2,19 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const read=f=>fs.readFileSync('docs/'+f,'utf8')
 const el=()=>({style:{},children:[{}],scrollTo(){},showModal(){this.open=true},remove(){},add(){},querySelectorAll(){return []},querySelector(){return el()},value:'',dataset:{key:'T1059.001'},classList:{toggle(){}}})
 const elements=new Map()
-const document={getElementById(id){if(!elements.has(id))elements.set(id,el());return elements.get(id)},createElement:el,querySelector:el,querySelectorAll(){return []},addEventListener(){},body:{prepend(){},append(s){vm.runInContext(read(s.src),ctx);s.onload()}}}
+const document={getElementById(id){if(!elements.has(id))elements.set(id,el());return elements.get(id)},createElement:el,querySelector:el,querySelectorAll(){return []},addEventListener(){},body:{prepend(){},append(s){assert.equal(s.src,'app.js?v=2.6.1');vm.runInContext(read(s.src.split('?')[0]),ctx);s.onload()}}}
 const ctx=vm.createContext({document,structuredClone,Option:class{},location:{protocol:'https:'},URL,localStorage:{getItem(k){return this[k]||null},setItem(k,v){this[k]=v}},fetch:async url=>({ok:true,json:async()=>JSON.parse(read(url))})})
 for(const file of ['data.js','attack/releases.js','versions.js','logic.js','artifacts.js','manager.js','load.js'])vm.runInContext(read(file),ctx)
 setImmediate(()=>{
  const run=code=>vm.runInContext(code,ctx)
  assert(run("version===versions[0]"))
+ const get=id=>document.getElementById(id)
+ get('library').onclick()
+ assert.equal(get('workbench').hidden,false)
+ assert.match(get('workbench').innerHTML,/Add artifact/)
+ assert.equal(typeof get('addArt').onclick,'function')
+ get('matrix').onclick()
+ assert.equal(get('workbench').hidden,true)
  const change=v=>{document.getElementById('release').value=v;document.getElementById('release').onchange()}
  change('18.1')
  assert(document.getElementById('summary').textContent.includes('472 of 472'))

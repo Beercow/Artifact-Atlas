@@ -8,8 +8,14 @@ function start([records,targets,modules,rows]){
  installCatalog(records,targets,modules)
  loadShared(rows)
  const script=document.createElement('script')
- script.src='app.js'
+ script.src='app.js?v=2.6.1'
  script.onload=()=>{
+  const button=document.getElementById('library')
+  if(!button?.onclick || typeof renderLibrary!=='function' || typeof editArtifact!=='function'){
+   statusBox.setAttribute('role','alert')
+   statusBox.textContent='Artifact Manager could not start. Refresh the page with Ctrl+Shift+R or Cmd+Shift+R. If this persists, verify that docs/index.html, load.js, app.js and manager.js were published together. Keep your browser site data to preserve local edits.'
+   return
+  }
   statusBox.remove()
   document.querySelectorAll('header, main').forEach(el=>el.hidden=false)
  }
